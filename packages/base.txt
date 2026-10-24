@@ -1,14 +1,15 @@
-
+# Debian 13 (trixie) packages required by the desktop.
+# dependencies actually used by the dotfiles.
+# One package per line. Keep this list limited to runtime/deployment
 bat
 blueman
 bluez
 brightnessctl
 cliphist
-# Debian 13 (trixie) packages required by the desktop.
-# dependencies actually used by the dotfiles.
 dunst
 eza
 fastfetch
+fd-find
 fonts-jetbrains-mono
 fzf
 gir1.2-nm-1.0
@@ -23,7 +24,6 @@ locales
 mate-polkit
 nautilus
 network-manager
-# One package per line. Keep this list limited to runtime/deployment
 pipewire-audio
 playerctl
 power-profiles-daemon
@@ -42,3 +42,6 @@ wl-clipboard
 wlsunset
 xdg-desktop-portal-gtk
 xwayland
+zsh
+zsh-autosuggestions
+zsh-syntax-highlighting
