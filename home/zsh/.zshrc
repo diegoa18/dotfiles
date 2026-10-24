@@ -74,3 +74,24 @@ eval "$(fzf --zsh)"
 
 
 export PATH="/home/diego/.local/bin:$PATH"
+
+# Búsqueda global de directorios y salto rápido con fzf + fd
+function fzf-cd-global() {
+    local fd_cmd
+    if command -v fdfind >/dev/null 2>&1; then fd_cmd="fdfind"; else fd_cmd="fd"; fi
+    
+    # Buscar solo directorios (-t d) desde $HOME ignorando carpetas pesadas
+    local dir
+    dir=$(eval "$fd_cmd -t d --exclude node_modules --exclude .git --exclude target --exclude __pycache__ . $HOME" | \
+          fzf --height 40% --layout reverse --prompt " Ir a  " --border)
+    
+    if [[ -n "$dir" ]]; then
+        cd "$dir"
+    fi
+    # Redibujar el prompt de zsh limpiamente
+    zle reset-prompt
+}
+# Registrar el widget en Zsh
+zle -N fzf-cd-global
+# Mapearlo a CTRL + G
+bindkey "^f" fzf-cd-global
