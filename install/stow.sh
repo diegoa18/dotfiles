@@ -23,6 +23,7 @@ STOW_PACKAGES=(
     rofi
     scripts
     waybar
+    wireplumber
     xdg
     zed
     zsh

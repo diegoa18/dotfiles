@@ -95,3 +95,4 @@ function fzf-cd-global() {
 zle -N fzf-cd-global
 # Mapearlo a CTRL + G
 bindkey "^f" fzf-cd-global
+
