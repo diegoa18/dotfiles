@@ -134,3 +134,11 @@ menu menuitem:hover {
 #custom-kubernetes.estudiante-daalvarez {
     color: #89b4fa;
 }
+
+#battery.warning:not(.charging) {
+    color: #f9e2af;
+}
+
+#battery.critical:not(.charging) {
+    color: #f38ba8;
+}

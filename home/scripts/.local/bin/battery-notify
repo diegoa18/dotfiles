@@ -1,0 +1,28 @@
+#!/bin/bash
+
+BAT_PATH=$(ls -d /sys/class/power_supply/BAT* 2>/dev/null | head -n 1)
+[ -z "$BAT_PATH" ] && exit 0
+
+warned_20=0
+warned_10=0
+
+while true; do
+    capacity=$(cat "$BAT_PATH/capacity")
+    status=$(cat "$BAT_PATH/status")
+
+    if [ "$status" = "Discharging" ]; then
+        if [ "$capacity" -lt 10 ] && [ "$warned_10" -eq 0 ]; then
+            notify-send -u critical -i battery-caution "Batería crítica (${capacity}%)" "Conecta el cargador de inmediato."
+            warned_10=1
+            warned_20=1
+        elif [ "$capacity" -le 20 ] && [ "$warned_20" -eq 0 ]; then
+            notify-send -u normal -i battery-low "Batería baja (${capacity}%)" "Te queda poca carga."
+            warned_20=1
+        fi
+    else
+        warned_20=0
+        warned_10=0
+    fi
+
+    sleep 60
+done
