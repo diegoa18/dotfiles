@@ -28,9 +28,7 @@
 	max_icon_size = 48
 
 	frame_width = 1
-	frame_color = "#ffffff18"
 	separator_height = 2
-	separator_color = "#ffffff14"
 	corner_radius = 10
 
 	stack_duplicates = true
@@ -43,26 +41,16 @@
 	progress_bar_frame_width = 0
 	progress_bar_min_width = 150
 	progress_bar_max_width = 330
-	highlight = "#89b4fa"
 
 	mouse_left_click = do_action, close_current
 	mouse_middle_click = do_action
-    mouse_right_click = close_current
+	mouse_right_click = close_current
 
 [urgency_low]
 	timeout = 4
-	background = "#08080873"
-	foreground = "#d4d4d8"
-	frame_color = "#ffffff10"
 
 [urgency_normal]
 	timeout = 6
-	background = "#08080873"
-	foreground = "#ffffff"
-	frame_color = "#ffffff18"
 
 [urgency_critical]
 	timeout = 8
-	background = "#08080873"
-	foreground = "#ffffff"
-	frame_color = "#f38ba8"
