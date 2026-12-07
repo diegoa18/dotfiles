@@ -1,0 +1,65 @@
+#!/bin/bash
+
+set -euo pipefail
+
+MONITORS_JSON=$(hyprctl monitors all -j)
+INT=$(echo "$MONITORS_JSON" | jq -r '.[] | select(.name | test("^(eDP|LVDS)")) | .name' | head -n 1)
+EXT=$(echo "$MONITORS_JSON" | jq -r '.[] | select(.name | test("^(eDP|LVDS)") | not) | .name' | head -n 1)
+
+DND_PAUSED=$(dunstctl is-paused)
+if [ "$DND_PAUSED" = "true" ]; then
+    DND_OPT="󰂚  Disable Presentation Mode (DND Off)"
+else
+    DND_OPT="󰂛  Enable Presentation Mode (DND On)"
+fi
+
+if [ -z "$EXT" ]; then
+    OPTIONS="$DND_OPT"
+else
+    OPTIONS="󰍺  Mirror ($INT → $EXT)
+󰍹  Extend Right ($EXT)
+󰍹  Extend Above ($EXT)
+󰶐  External Only ($EXT)
+󰌢  Laptop Only ($INT)
+$DND_OPT"
+fi
+
+CHOICE=$(printf '%s\n' "$OPTIONS" | rofi -dmenu -i -p "Display" -wayland-layer overlay)
+[ -z "$CHOICE" ] && exit 0
+
+case "$CHOICE" in
+    *"Mirror"*)
+        hyprctl keyword monitor "$INT,preferred,auto,1"
+        hyprctl keyword monitor "$EXT,preferred,auto,1,mirror,$INT"
+        notify-send "󰍺  Display Mode" "Mirroring $INT to $EXT"
+        ;;
+    *"Extend Right"*)
+        hyprctl keyword monitor "$INT,preferred,0x0,1"
+        hyprctl keyword monitor "$EXT,preferred,auto-right,1"
+        notify-send "󰍹  Display Mode" "Extended right ($EXT)"
+        ;;
+    *"Extend Above"*)
+        hyprctl keyword monitor "$INT,preferred,0x0,1"
+        hyprctl keyword monitor "$EXT,preferred,auto-up,1"
+        notify-send "󰍹  Display Mode" "Extended above ($EXT)"
+        ;;
+    *"External Only"*)
+        hyprctl keyword monitor "$EXT,preferred,auto,1"
+        hyprctl keyword monitor "$INT,disable"
+        notify-send "󰶐  Display Mode" "External display only ($EXT)"
+        ;;
+    *"Laptop Only"*)
+        hyprctl keyword monitor "$INT,preferred,auto,1"
+        hyprctl keyword monitor "$EXT,disable"
+        notify-send "󰌢  Display Mode" "Laptop display only ($INT)"
+        ;;
+    *"Enable Presentation Mode"*)
+        notify-send "󰂛  Presentation Mode" "Notifications paused (DND On)"
+        sleep 1.5
+        dunstctl set-paused true
+        ;;
+    *"Disable Presentation Mode"*)
+        dunstctl set-paused false
+        notify-send "󰂚  Presentation Mode" "Notifications resumed (DND Off)"
+        ;;
+esac
