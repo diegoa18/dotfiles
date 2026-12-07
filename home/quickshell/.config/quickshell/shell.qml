@@ -19,7 +19,7 @@ PanelWindow {
 
     readonly property PwNode sink: Pipewire.defaultAudioSink
     readonly property int volumePercent: Math.round((root.sink?.audio?.volume ?? 0) * 100)
-    readonly property color osdColor: root.osdType === "volume" && root.volumePercent > 100 ? "#f38ba8" : "#ffffff"
+    readonly property color osdColor: root.osdType === "volume" && root.volumePercent > 100 ? Theme.critical : Theme.fg
 
     PwObjectTracker { objects: [root.sink] }
 
@@ -57,9 +57,9 @@ PanelWindow {
     Rectangle {
         anchors.fill: parent
         radius: 10
-        color: "#73080808"
+        color: Theme.bgGlass
         border.width: 1
-        border.color: "#20ffffff"
+        border.color: Theme.border
 
         Row {
             anchors.centerIn: parent
@@ -77,7 +77,7 @@ PanelWindow {
                     if (percent < 67) return ""
                     return ""
                 }
-                font.family: root.osdType === "volume" ? "Symbols Nerd Font" : "sans-serif"
+                font.family: root.osdType === "volume" ? Theme.fontIcon : "sans-serif"
                 font.pixelSize: 18
                 color: root.osdColor
             }

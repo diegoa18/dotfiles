@@ -147,10 +147,10 @@ WaybarPopup {
         Keys.onEscapePressed: Qt.quit()
 
         radius: 10
-        color: "#73080808"
+        color: Theme.bgGlass
 
         border.width: 1
-        border.color: "#20ffffff"
+        border.color: Theme.border
 
         ScrollView {
             id: outputView
@@ -178,7 +178,7 @@ WaybarPopup {
                 font.pointSize: root.terminalSettings.pointSize > 0
                     ? root.terminalSettings.pointSize : Qt.application.font.pointSize
 
-                color: "#ffffff"
+                color: Theme.fg
             }
         }
     }

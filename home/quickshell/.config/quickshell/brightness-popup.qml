@@ -23,9 +23,9 @@ WaybarPopup {
     Rectangle {
         anchors.fill: parent
         radius: 10
-        color: "#73080808"
+        color: Theme.bgGlass
         border.width: 1
-        border.color: "#20ffffff"
+        border.color: Theme.border
 
         focus: true
         Keys.onEscapePressed: Qt.quit()
@@ -40,13 +40,13 @@ WaybarPopup {
 
             Text {
                 text: "󰃠  Screen"
-                color: "#ffffff"
+                color: Theme.fg
                 font.pixelSize: 15
                 font.bold: true
                 padding: 4
             }
 
-            Rectangle { width: parent.width; height: 1; color: "#20ffffff" }
+            Rectangle { width: parent.width; height: 1; color: Theme.border }
 
             Column {
                 width: parent.width
@@ -56,20 +56,20 @@ WaybarPopup {
                     width: parent.width
                     Text {
                         text: "󰃠"
-                        font.family: "Symbols Nerd Font"
+                        font.family: Theme.fontIcon
                         font.pixelSize: 16
-                        color: "#89b4fa"
+                        color: Theme.accent
                         width: 24
                     }
                     Text {
                         text: "Brightness"
-                        color: "#ffffff"
+                        color: Theme.fg
                         font.pixelSize: 13
                         width: parent.width - 60
                     }
                     Text {
                         text: Math.round(brightSlider.value) + "%"
-                        color: "#a1a1aa"
+                        color: Theme.fgMuted
                         font.pixelSize: 13
                         horizontalAlignment: Text.AlignRight
                     }
@@ -91,12 +91,12 @@ WaybarPopup {
                         width: brightSlider.availableWidth
                         height: implicitHeight
                         radius: 3
-                        color: "#313244"
+                        color: Theme.surface
 
                         Rectangle {
                             width: brightSlider.visualPosition * parent.width
                             height: parent.height
-                            color: "#89b4fa"
+                            color: Theme.accent
                             radius: 3
                         }
                     }
@@ -107,7 +107,7 @@ WaybarPopup {
                         implicitWidth: 16
                         implicitHeight: 16
                         radius: 8
-                        color: brightSlider.pressed ? "#f0f0f0" : "#ffffff"
+                        color: brightSlider.pressed ? "#f0f0f0" : Theme.fg
                     }
 
                     onMoved: {
@@ -124,20 +124,20 @@ WaybarPopup {
                     width: parent.width
                     Text {
                         text: nightSlider.value < 6000 ? "󰖔" : "󰖨"
-                        font.family: "Symbols Nerd Font"
+                        font.family: Theme.fontIcon
                         font.pixelSize: 16
-                        color: nightSlider.value < 6000 ? "#fab387" : "#89b4fa"
+                        color: nightSlider.value < 6000 ? Theme.peach : Theme.accent
                         width: 24
                     }
                     Text {
                         text: "Night Light"
-                        color: "#ffffff"
+                        color: Theme.fg
                         font.pixelSize: 13
                         width: parent.width - 70
                     }
                     Text {
                         text: nightSlider.value < 6400 ? Math.round(nightSlider.value) + "K" : "Off"
-                        color: "#a1a1aa"
+                        color: Theme.fgMuted
                         font.pixelSize: 13
                         horizontalAlignment: Text.AlignRight
                     }
@@ -162,8 +162,8 @@ WaybarPopup {
                         
                         gradient: Gradient {
                             orientation: Gradient.Horizontal
-                            GradientStop { position: 0.0; color: "#fab387" }
-                            GradientStop { position: 1.0; color: "#89b4fa" }
+                            GradientStop { position: 0.0; color: Theme.peach }
+                            GradientStop { position: 1.0; color: Theme.accent }
                         }
                     }
 
@@ -173,7 +173,7 @@ WaybarPopup {
                         implicitWidth: 16
                         implicitHeight: 16
                         radius: 8
-                        color: nightSlider.pressed ? "#f0f0f0" : "#ffffff"
+                        color: nightSlider.pressed ? "#f0f0f0" : Theme.fg
                         border.color: "#1e1e2e"
                         border.width: 2
                     }

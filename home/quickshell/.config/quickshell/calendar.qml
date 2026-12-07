@@ -71,10 +71,10 @@ WaybarPopup {
         anchors.fill: parent
 
         radius: 10
-        color: "#73080808"
+        color: Theme.bgGlass
 
         border.width: 1
-        border.color: "#18ffffff"
+        border.color: Theme.borderSubtle
 
         Column {
             anchors.fill: parent
@@ -91,7 +91,7 @@ WaybarPopup {
 
                     text: "‹"
 
-                    color: "#ffffff"
+                    color: Theme.fg
                     font.pixelSize: 24
 
                     horizontalAlignment: Text.AlignHCenter
@@ -115,7 +115,7 @@ WaybarPopup {
                         + " "
                         + root.displayedDate.getFullYear()
 
-                    color: "#ffffff"
+                    color: Theme.fg
                     font.pixelSize: 15
                     font.bold: true
 
@@ -129,7 +129,7 @@ WaybarPopup {
 
                     text: "›"
 
-                    color: "#ffffff"
+                    color: Theme.fg
                     font.pixelSize: 24
 
                     horizontalAlignment: Text.AlignHCenter
@@ -162,7 +162,7 @@ WaybarPopup {
 
                         text: modelData
 
-                        color: "#ffffff"
+                        color: Theme.fg
                         font.pixelSize: 11
 
                         horizontalAlignment: Text.AlignHCenter
@@ -226,8 +226,8 @@ WaybarPopup {
                             text: validDay ? dayIndex : ""
 
                             color: isToday
-                                ? "#89b4fa"
-                                : "#ffffff"
+                                ? Theme.accent
+                                : Theme.fg
 
                             font.pixelSize: 12
 
@@ -251,7 +251,7 @@ WaybarPopup {
 
                 text: "Esc to close"
 
-                color: "#ffffff"
+                color: Theme.fg
                 font.pixelSize: 9
 
                 horizontalAlignment: Text.AlignHCenter

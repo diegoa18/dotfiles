@@ -95,14 +95,14 @@ Slider {
         Rectangle {
             anchors.fill: parent
             radius: 2
-            color: "#20ffffff"
+            color: Theme.border
         }
 
         Rectangle {
             width: Math.min(slider.value, 1) / slider.to * track.width
             height: track.height
             radius: 2
-            color: slider.enabled ? "#89b4fa" : "#4089b4fa"
+            color: slider.enabled ? Theme.accent : "#4089b4fa"
         }
 
         Rectangle {
@@ -110,7 +110,7 @@ Slider {
             width: Math.max(0, slider.value - 1) / slider.to * track.width
             height: track.height
             radius: 2
-            color: "#f38ba8"
+            color: Theme.critical
         }
 
         Rectangle {
@@ -128,7 +128,7 @@ Slider {
         width: slider.knobSize
         height: slider.knobSize
         radius: width / 2
-        color: !slider.enabled ? "#8a8a8a" : slider.value > 1 ? "#f38ba8" : "#ffffff"
+        color: !slider.enabled ? "#8a8a8a" : slider.value > 1 ? Theme.critical : Theme.fg
         border.width: 1
         border.color: "#30000000"
     }

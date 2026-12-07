@@ -23,9 +23,9 @@ WaybarPopup {
     Rectangle {
         anchors.fill: parent
         radius: 10
-        color: "#73080808"
+        color: Theme.bgGlass
         border.width: 1
-        border.color: "#20ffffff"
+        border.color: Theme.border
 
         focus: true
         Keys.onEscapePressed: Qt.quit()
@@ -40,13 +40,13 @@ WaybarPopup {
 
             Text {
                 text: "Control Center"
-                color: "#ffffff"
+                color: Theme.fg
                 font.pixelSize: 15
                 font.bold: true
                 padding: 4
             }
 
-            Rectangle { width: parent.width; height: 1; color: "#20ffffff" }
+            Rectangle { width: parent.width; height: 1; color: Theme.border }
 
             Repeater {
                 model: [
@@ -61,7 +61,7 @@ WaybarPopup {
                     width: parent.width
                     height: 48
                     radius: 8
-                    color: mouseArea.containsMouse ? "#12ffffff" : "transparent"
+                    color: mouseArea.containsMouse ? Theme.hover : "transparent"
 
                     Row {
                         anchors.fill: parent
@@ -70,16 +70,16 @@ WaybarPopup {
 
                         Text {
                             text: modelData.icon
-                            font.family: "Symbols Nerd Font"
+                            font.family: Theme.fontIcon
                             font.pixelSize: 16
-                            color: "#89b4fa"
+                            color: Theme.accent
                             anchors.verticalCenter: parent.verticalCenter
                             width: 24
                         }
 
                         Text {
                             text: modelData.name
-                            color: "#ffffff"
+                            color: Theme.fg
                             font.pixelSize: 13
                             anchors.verticalCenter: parent.verticalCenter
                             width: parent.width - 80
@@ -95,9 +95,9 @@ WaybarPopup {
                         
                         contentItem: Text {
                             text: "󰐃"
-                            font.family: "Symbols Nerd Font"
+                            font.family: Theme.fontIcon
                             font.pixelSize: 16
-                            color: parent.hovered ? "#89b4fa" : "#ffffff"
+                            color: parent.hovered ? Theme.accent : Theme.fg
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
                         }

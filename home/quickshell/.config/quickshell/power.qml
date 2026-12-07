@@ -32,10 +32,10 @@ WaybarPopup {
 
         radius: 10
 
-        color: "#73080808"
+        color: Theme.bgGlass
 
         border.width: 1
-        border.color: "#18ffffff"
+        border.color: Theme.borderSubtle
 
         Column {
             anchors.fill: parent
@@ -58,7 +58,7 @@ WaybarPopup {
                     radius: 7
 
                     color: mouseArea.containsMouse
-                        ? "#12ffffff"
+                        ? Theme.hover
                         : "transparent"
 
                     Text {
@@ -68,7 +68,7 @@ WaybarPopup {
 
                         text: modelData.label
 
-                        color: "#ffffff"
+                        color: Theme.fg
                         font.pixelSize: 13
                     }
 

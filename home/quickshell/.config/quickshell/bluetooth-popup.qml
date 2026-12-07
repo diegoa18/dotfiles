@@ -50,9 +50,9 @@ WaybarPopup {
     Rectangle {
         anchors.fill: parent
         radius: 10
-        color: "#73080808"
+        color: Theme.bgGlass
         border.width: 1
-        border.color: "#20ffffff"
+        border.color: Theme.border
 
         focus: true
         Keys.onEscapePressed: Qt.quit()
@@ -72,15 +72,15 @@ WaybarPopup {
 
                 Text {
                     text: "󰂯"
-                    font.family: "Symbols Nerd Font"
+                    font.family: Theme.fontIcon
                     font.pixelSize: 18
-                    color: root.state.powered ? "#89b4fa" : "#6c7086"
+                    color: root.state.powered ? Theme.accent : Theme.fgDisabled
                     anchors.verticalCenter: parent.verticalCenter
                 }
 
                 Text {
                     text: "Bluetooth"
-                    color: "#ffffff"
+                    color: Theme.fg
                     font.pixelSize: 15
                     font.bold: true
                     anchors.verticalCenter: parent.verticalCenter
@@ -92,14 +92,14 @@ WaybarPopup {
                     width: 36
                     height: 20
                     radius: 10
-                    color: root.state.powered ? "#89b4fa" : "#313244"
+                    color: root.state.powered ? Theme.accent : Theme.surface
                     anchors.verticalCenter: parent.verticalCenter
 
                     Rectangle {
                         width: 16
                         height: 16
                         radius: 8
-                        color: "#ffffff"
+                        color: Theme.fg
                         anchors.verticalCenter: parent.verticalCenter
                         x: root.state.powered ? parent.width - width - 2 : 2
                         Behavior on x { NumberAnimation { duration: 150 } }
@@ -112,7 +112,7 @@ WaybarPopup {
                 }
             }
 
-            Rectangle { width: parent.width; height: 1; color: "#20ffffff" }
+            Rectangle { width: parent.width; height: 1; color: Theme.border }
 
             // Devices
             Repeater {
@@ -121,7 +121,7 @@ WaybarPopup {
                     width: parent.width
                     height: 48
                     radius: 8
-                    color: mouseArea.containsMouse ? "#12ffffff" : "transparent"
+                    color: mouseArea.containsMouse ? Theme.hover : "transparent"
 
                     Row {
                         anchors.fill: parent
@@ -130,9 +130,9 @@ WaybarPopup {
 
                         Text {
                             text: modelData.connected ? "󰂱" : "󰂯"
-                            font.family: "Symbols Nerd Font"
+                            font.family: Theme.fontIcon
                             font.pixelSize: 16
-                            color: modelData.connected ? "#89b4fa" : "#a1a1aa"
+                            color: modelData.connected ? Theme.accent : Theme.fgMuted
                             anchors.verticalCenter: parent.verticalCenter
                         }
 
@@ -141,7 +141,7 @@ WaybarPopup {
                             width: parent.width - 40
                             Text {
                                 text: modelData.name
-                                color: "#ffffff"
+                                color: Theme.fg
                                 font.pixelSize: 13
                                 elide: Text.ElideRight
                                 width: parent.width
@@ -151,7 +151,7 @@ WaybarPopup {
                                       ? "Connected · " + modelData.battery + "%"
                                       : modelData.connected ? "Connected"
                                       : modelData.paired ? "Paired" : "Available"
-                                color: "#a1a1aa"
+                                color: Theme.fgMuted
                                 font.pixelSize: 11
                             }
                         }
@@ -174,7 +174,7 @@ WaybarPopup {
             Text {
                 visible: root.state.devices.length === 0
                 text: root.state.powered ? "No saved devices" : "Bluetooth off"
-                color: "#a1a1aa"
+                color: Theme.fgMuted
                 font.pixelSize: 13
                 anchors.horizontalCenter: parent.horizontalCenter
                 padding: 10
@@ -185,12 +185,12 @@ WaybarPopup {
                 width: parent.width
                 height: 36
                 radius: 8
-                color: scanMouseArea.containsMouse ? "#12ffffff" : "transparent"
+                color: scanMouseArea.containsMouse ? Theme.hover : "transparent"
                 visible: root.state.powered
 
                 Text {
                     text: "󰒓 Settings..."
-                    color: "#a1a1aa"
+                    color: Theme.fgMuted
                     font.pixelSize: 12
                     anchors.centerIn: parent
                 }

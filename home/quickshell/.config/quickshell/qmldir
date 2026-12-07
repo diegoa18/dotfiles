@@ -1,0 +1,5 @@
+singleton Theme 1.0 Theme.qml
+WaybarPopup 1.0 WaybarPopup.qml
+AudioMixerRow 1.0 AudioMixerRow.qml
+AudioOutputSelector 1.0 AudioOutputSelector.qml
+AudioVolumeSlider 1.0 AudioVolumeSlider.qml

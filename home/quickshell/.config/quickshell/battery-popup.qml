@@ -14,8 +14,8 @@ WaybarPopup {
         && batteries.length > 0 ? UPower.displayDevice : batteries[0] ?? null
     readonly property int percentage: battery
         ? Math.round(Math.max(0, Math.min(1, battery.percentage)) * 100) : 0
-    readonly property color chargeColor: !UPower.onBattery ? "#a6e3a1"
-        : percentage <= 15 ? "#f38ba8" : percentage <= 30 ? "#f9e2af" : "#89b4fa"
+    readonly property color chargeColor: !UPower.onBattery ? Theme.success
+        : percentage <= 15 ? Theme.critical : percentage <= 30 ? Theme.warning : Theme.accent
 
     preferredPopupWidth: 320
     preferredPopupHeight: content.implicitHeight + 32
@@ -61,7 +61,7 @@ WaybarPopup {
             text: parent.label
             textFormat: Text.PlainText
             wrapMode: Text.Wrap
-            color: "#ffffff"
+            color: Theme.fg
             font.pixelSize: 12
         }
         Text {
@@ -72,7 +72,7 @@ WaybarPopup {
             textFormat: Text.PlainText
             wrapMode: Text.Wrap
             horizontalAlignment: Text.AlignRight
-            color: "#ffffff"
+            color: Theme.fg
             font.pixelSize: 12
         }
     }
@@ -80,9 +80,9 @@ WaybarPopup {
     Rectangle {
         anchors.fill: parent
         radius: 10
-        color: "#73080808"
+        color: Theme.bgGlass
         border.width: 1
-        border.color: "#20ffffff"
+        border.color: Theme.border
         focus: true
         Keys.onEscapePressed: Qt.quit()
 
@@ -108,7 +108,7 @@ WaybarPopup {
                     Text {
                         width: parent.width - chargeText.width
                         text: "󰁹  Battery & power"
-                        color: "#ffffff"
+                        color: Theme.fg
                         font.pixelSize: 15
                         font.bold: true
                         anchors.verticalCenter: parent.verticalCenter
@@ -126,7 +126,7 @@ WaybarPopup {
                     width: parent.width
                     height: 5
                     radius: 3
-                    color: "#252525"
+                    color: Theme.surfaceDark
                     Rectangle {
                         width: parent.width * root.percentage / 100
                         height: parent.height
@@ -179,7 +179,7 @@ WaybarPopup {
                     }
                 }
 
-                Rectangle { width: parent.width; height: 1; color: "#20ffffff" }
+                Rectangle { width: parent.width; height: 1; color: Theme.border }
 
                 Column {
                     width: parent.width
@@ -188,7 +188,7 @@ WaybarPopup {
                         text: "Power profile"
                         font.pixelSize: 13
                         font.bold: true
-                        color: "#ffffff"
+                        color: Theme.fg
                     }
                     Repeater {
                         model: [
@@ -207,8 +207,8 @@ WaybarPopup {
                             Accessible.name: modelData.label + (current ? " · Active" : "")
                             background: Rectangle {
                                 radius: 7
-                                color: profileButton.current ? "#1889b4fa"
-                                    : profileButton.hovered || profileButton.activeFocus ? "#18ffffff" : "transparent"
+                                color: profileButton.current ? Theme.accentBg
+                                    : profileButton.hovered || profileButton.activeFocus ? Theme.borderSubtle : "transparent"
                             }
                             contentItem: Item {
                                 Column {
@@ -217,19 +217,19 @@ WaybarPopup {
                                     Text {
                                         text: profileButton.modelData.label
                                         font.pixelSize: 12
-                                        color: profileButton.current ? "#89b4fa" : "#ffffff"
+                                        color: profileButton.current ? Theme.accent : Theme.fg
                                     }
                                     Text {
                                         text: profileButton.modelData.hint
                                         font.pixelSize: 11
-                                        color: "#ffffff"
+                                        color: Theme.fg
                                     }
                                 }
                                 Text {
                                     anchors.right: parent.right
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: profileButton.current ? "✓" : ""
-                                    color: "#89b4fa"
+                                    color: Theme.accent
                                     font.pixelSize: 14
                                 }
                             }
@@ -245,7 +245,7 @@ WaybarPopup {
                             : PowerProfiles.degradationReason === PerformanceDegradationReason.LapDetected
                             ? "Performance limited by lap detection" : "Performance is limited"
                         wrapMode: Text.WordWrap
-                        color: "#f9e2af"
+                        color: Theme.warning
                         font.pixelSize: 11
                     }
                 }

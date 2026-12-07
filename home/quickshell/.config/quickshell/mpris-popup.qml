@@ -114,10 +114,10 @@ WaybarPopup {
         anchors.fill: parent
 
         radius: 10
-        color: "#73080808"
+        color: Theme.bgGlass
 
         border.width: 1
-        border.color: "#20ffffff"
+        border.color: Theme.border
 
         focus: true
         Keys.onEscapePressed: Qt.quit()
@@ -163,7 +163,7 @@ WaybarPopup {
                     visible: artwork.status !== Image.Ready
 
                     text: "♪"
-                    color: "#ffffff"
+                    color: Theme.fg
                     font.family: "sans-serif"
                     font.pixelSize: 48
                 }
@@ -189,7 +189,7 @@ WaybarPopup {
                     ? (root.player.trackTitle || "Unknown Title")
                     : "No active player"
 
-                color: "#ffffff"
+                color: Theme.fg
                 font.pixelSize: 16
                 font.bold: true
             }
@@ -202,7 +202,7 @@ WaybarPopup {
                     ? (root.player.trackArtist || "Unknown Artist")
                     : ""
 
-                color: "#ffffff"
+                color: Theme.fg
                 font.pixelSize: 13
             }
 
@@ -264,12 +264,12 @@ WaybarPopup {
 
         contentItem: Text {
             text: control.glyph
-            font.family: "Symbols Nerd Font"
+            font.family: Theme.fontIcon
             font.pixelSize: control.iconSize
 
-            color: !control.enabled ? "#a1a1aa"
+            color: !control.enabled ? Theme.fgMuted
                 : control.down || control.hovered || control.activeFocus
-                    ? "#89b4fa" : "#ffffff"
+                    ? Theme.accent : Theme.fg
 
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
@@ -284,7 +284,7 @@ WaybarPopup {
         id: control
         required property string text
         property font font
-        property color color: "#ffffff"
+        property color color: Theme.fg
         property int delay: 1000
 
         implicitHeight: mainText.implicitHeight

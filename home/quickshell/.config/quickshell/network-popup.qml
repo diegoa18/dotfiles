@@ -178,9 +178,9 @@ WaybarPopup {
     Rectangle {
         anchors.fill: parent
         radius: 10
-        color: "#73080808"
+        color: Theme.bgGlass
         border.width: 1
-        border.color: "#20ffffff"
+        border.color: Theme.border
 
         focus: true
         Keys.onEscapePressed: {
@@ -215,7 +215,7 @@ WaybarPopup {
                         width: parent.width - 80
                         anchors.verticalCenter: parent.verticalCenter
                         text: "󰤨  Network"
-                        color: "#ffffff"
+                        color: Theme.fg
                         font.pixelSize: 16
                         font.bold: true
                     }
@@ -237,7 +237,7 @@ WaybarPopup {
                                 width: 30
                                 height: 16
                                 radius: 8
-                                color: root.state.wifiEnabled ? "#89b4fa" : "#505050"
+                                color: root.state.wifiEnabled ? Theme.accent : "#505050"
                                 opacity: wifiToggle.enabled ? 1 : 0.4
 
                                 Rectangle {
@@ -246,7 +246,7 @@ WaybarPopup {
                                     width: 12
                                     height: 12
                                     radius: 6
-                                    color: "#ffffff"
+                                    color: Theme.fg
                                 }
                             }
                         }
@@ -284,9 +284,9 @@ WaybarPopup {
                                 width: 24
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: modelData.kind === "wifi" ? "\uf1eb" : "\udb80\ude00"
-                                font.family: "Symbols Nerd Font"
+                                font.family: Theme.fontIcon
                                 font.pixelSize: 18
-                                color: modelData.connected ? "#89b4fa" : "#ffffff"
+                                color: modelData.connected ? Theme.accent : Theme.fg
                             }
 
                             Column {
@@ -297,7 +297,7 @@ WaybarPopup {
                                     width: parent.width
                                     text: modelData.title
                                     textFormat: Text.PlainText
-                                    color: "#ffffff"
+                                    color: Theme.fg
                                     font.pixelSize: 14
                                     elide: Text.ElideRight
                                 }
@@ -307,7 +307,7 @@ WaybarPopup {
                                     text: modelData.state + " · " + modelData.interface
                                         + (modelData.signal !== null ? " · " + modelData.signal + "%" : "")
                                     textFormat: Text.PlainText
-                                    color: "#ffffff"
+                                    color: Theme.fg
                                     font.pixelSize: 11
                                     elide: Text.ElideRight
                                 }
@@ -338,7 +338,7 @@ WaybarPopup {
                         : !root.state.wifiEnabled ? "Wi-Fi is off"
                         : root.state.scanning ? "Scanning…" : "No visible Wi-Fi networks"
                     wrapMode: Text.Wrap
-                    color: "#ffffff"
+                    color: Theme.fg
                     font.pixelSize: 12
                 }
 
@@ -363,7 +363,7 @@ WaybarPopup {
                         Accessible.name: modelData.ssid
 
                         background: Rectangle {
-                            color: networkButton.hovered || networkButton.activeFocus ? "#12ffffff" : "transparent"
+                            color: networkButton.hovered || networkButton.activeFocus ? Theme.hover : "transparent"
                             radius: 6
                         }
 
@@ -374,9 +374,9 @@ WaybarPopup {
                                 width: 24
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: "\uf1eb"
-                                font.family: "Symbols Nerd Font"
+                                font.family: Theme.fontIcon
                                 font.pixelSize: 16
-                                color: modelData.active ? "#89b4fa" : "#ffffff"
+                                color: modelData.active ? Theme.accent : Theme.fg
                             }
 
                             Column {
@@ -389,7 +389,7 @@ WaybarPopup {
                                     text: modelData.ssid
                                     textFormat: Text.PlainText
                                     font.pixelSize: 13
-                                    color: modelData.active ? "#89b4fa" : "#ffffff"
+                                    color: modelData.active ? Theme.accent : Theme.fg
                                     elide: Text.ElideRight
                                 }
 
@@ -398,7 +398,7 @@ WaybarPopup {
                                     text: modelData.active ? "Connected"
                                         : modelData.saved ? "Saved · " + modelData.security
                                         : modelData.security
-                                    color: "#ffffff"
+                                    color: Theme.fg
                                     font.pixelSize: 11
                                     elide: Text.ElideRight
                                 }
@@ -408,9 +408,9 @@ WaybarPopup {
                                 width: 16
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: modelData.security === "Open" ? "" : "\uf023"
-                                font.family: "Symbols Nerd Font"
+                                font.family: Theme.fontIcon
                                 font.pixelSize: 11
-                                color: "#ffffff"
+                                color: Theme.fg
                             }
 
                             Text {
@@ -419,7 +419,7 @@ WaybarPopup {
                                 text: modelData.signal + "%"
                                 horizontalAlignment: Text.AlignRight
                                 font.pixelSize: 11
-                                color: "#ffffff"
+                                color: Theme.fg
                             }
                         }
 
@@ -437,7 +437,7 @@ WaybarPopup {
                         text: "This Wi-Fi network does not encrypt traffic. Connect anyway?"
                         textFormat: Text.PlainText
                         wrapMode: Text.Wrap
-                        color: "#f38ba8"
+                        color: Theme.critical
                         font.pixelSize: 12
                     }
 
@@ -469,7 +469,7 @@ WaybarPopup {
                         text: root.passwordTarget ? "Password for " + root.passwordTarget.ssid : ""
                         textFormat: Text.PlainText
                         elide: Text.ElideRight
-                        color: "#ffffff"
+                        color: Theme.fg
                         font.pixelSize: 12
                     }
 
@@ -480,8 +480,8 @@ WaybarPopup {
                         maximumLength: 256
                         inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase | Qt.ImhHiddenText
                         placeholderText: "Password"
-                        color: "#ffffff"
-                        placeholderTextColor: "#ffffff"
+                        color: Theme.fg
+                        placeholderTextColor: Theme.fg
                         font.pixelSize: 13
                         enabled: !root.busy
                         selectByMouse: false
@@ -494,7 +494,7 @@ WaybarPopup {
                             color: "#30000000"
                             radius: 6
                             border.width: 1
-                            border.color: passwordField.activeFocus ? "#89b4fa" : "#20ffffff"
+                            border.color: passwordField.activeFocus ? Theme.accent : Theme.border
                         }
 
                         onAccepted: root.submitPassword()
@@ -522,7 +522,7 @@ WaybarPopup {
                     width: parent.width
                     visible: root.state.networks.some(network => !network.canConnect)
                     text: "Enterprise and legacy WPA/WEP networks require a configured profile."
-                    color: "#ffffff"
+                    color: Theme.fg
                     wrapMode: Text.Wrap
                     font.pixelSize: 11
                 }
@@ -532,7 +532,7 @@ WaybarPopup {
                     visible: root.operation !== "" || root.error !== "" || root.notice !== ""
                     text: root.error || root.operation || root.notice
                     textFormat: Text.PlainText
-                    color: root.error ? "#f38ba8" : "#89b4fa"
+                    color: root.error ? Theme.critical : Theme.accent
                     wrapMode: Text.Wrap
                     font.pixelSize: 12
                 }
@@ -592,9 +592,9 @@ WaybarPopup {
         Accessible.name: control.hint
         contentItem: Text {
             text: control.glyph
-            font.family: "Symbols Nerd Font"
+            font.family: Theme.fontIcon
             font.pixelSize: 16
-            color: !control.enabled ? "#a1a1aa" : control.hovered || control.activeFocus ? "#89b4fa" : "#ffffff"
+            color: !control.enabled ? Theme.fgMuted : control.hovered || control.activeFocus ? Theme.accent : Theme.fg
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
         }
@@ -610,7 +610,7 @@ WaybarPopup {
         contentItem: Text {
             text: control.text
             font.pixelSize: 12
-            color: !control.enabled ? "#a1a1aa" : control.hovered || control.activeFocus ? "#89b4fa" : "#ffffff"
+            color: !control.enabled ? Theme.fgMuted : control.hovered || control.activeFocus ? Theme.accent : Theme.fg
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
         }
@@ -632,14 +632,14 @@ WaybarPopup {
             Text {
                 width: 72
                 text: control.label
-                color: "#ffffff"
+                color: Theme.fg
                 font.pixelSize: 11
             }
             Text {
                 width: parent.width - 80
                 text: control.value
                 textFormat: Text.PlainText
-                color: control.hovered || control.activeFocus ? "#89b4fa" : "#ffffff"
+                color: control.hovered || control.activeFocus ? Theme.accent : Theme.fg
                 font.pixelSize: 11
                 wrapMode: Text.WrapAnywhere
             }

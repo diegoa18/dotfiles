@@ -50,11 +50,11 @@ WaybarPopup {
     Rectangle {
         anchors.fill: parent
         radius: 10
-        color: "#73080808"
+        color: Theme.bgGlass
         clip: true
         focus: true
         border.width: 1
-        border.color: "#20ffffff"
+        border.color: Theme.border
 
         Keys.onEscapePressed: Qt.quit()
 
@@ -110,7 +110,7 @@ WaybarPopup {
                     Rectangle {
                         width: parent.width
                         height: 1
-                        color: "#20ffffff"
+                        color: Theme.border
                     }
 
                     AudioMixerRow {
@@ -130,7 +130,7 @@ WaybarPopup {
                         text: "Applications"
                         font.pixelSize: 13
                         font.weight: Font.Medium
-                        color: "#ffffff"
+                        color: Theme.fg
                     }
 
                     ScrollView {
@@ -165,7 +165,7 @@ WaybarPopup {
                                 text: Pipewire.ready ? "No apps playing audio" : "Loading audio…"
                                 textFormat: Text.PlainText
                                 wrapMode: Text.WordWrap
-                                color: "#ffffff"
+                                color: Theme.fg
                                 font.pixelSize: 12
                             }
                         }

@@ -73,9 +73,9 @@ WaybarPopup {
     Rectangle {
         anchors.fill: parent
         radius: 10
-        color: "#73080808"
+        color: Theme.bgGlass
         border.width: 1
-        border.color: "#20ffffff"
+        border.color: Theme.border
         
         focus: true
         Keys.onEscapePressed: Qt.quit()
@@ -93,15 +93,15 @@ WaybarPopup {
                 height: 32
                 Text {
                     text: "󰂚"
-                    font.family: "Symbols Nerd Font"
+                    font.family: Theme.fontIcon
                     font.pixelSize: 18
-                    color: "#89b4fa"
+                    color: Theme.accent
                     anchors.verticalCenter: parent.verticalCenter
                     width: 28
                 }
                 Text {
                     text: "Notifications"
-                    color: "#ffffff"
+                    color: Theme.fg
                     font.pixelSize: 15
                     font.bold: true
                     anchors.verticalCenter: parent.verticalCenter
@@ -115,9 +115,9 @@ WaybarPopup {
                     background: null
                     contentItem: Text {
                         text: "󰎟"
-                        font.family: "Symbols Nerd Font"
+                        font.family: Theme.fontIcon
                         font.pixelSize: 16
-                        color: parent.hovered ? "#f38ba8" : "#a1a1aa"
+                        color: parent.hovered ? Theme.critical : Theme.fgMuted
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                     }
@@ -127,12 +127,12 @@ WaybarPopup {
                 }
             }
 
-            Rectangle { width: parent.width; height: 1; color: "#20ffffff" }
+            Rectangle { width: parent.width; height: 1; color: Theme.border }
 
             Text {
                 visible: root.loading
                 text: "Loading history..."
-                color: "#a1a1aa"
+                color: Theme.fgMuted
                 font.pixelSize: 13
                 anchors.horizontalCenter: parent.horizontalCenter
                 padding: 10
@@ -141,7 +141,7 @@ WaybarPopup {
             Text {
                 visible: !root.loading && root.notifications.length === 0
                 text: "No new notifications"
-                color: "#a1a1aa"
+                color: Theme.fgMuted
                 font.pixelSize: 13
                 anchors.horizontalCenter: parent.horizontalCenter
                 padding: 10
@@ -161,7 +161,7 @@ WaybarPopup {
                     width: ListView.view.width
                     height: col.implicitHeight + 20
                     radius: 8
-                    color: mouseArea.containsMouse ? "#12ffffff" : "#08ffffff"
+                    color: mouseArea.containsMouse ? Theme.hover : "#08ffffff"
                     border.width: 1
                     border.color: "#10ffffff"
 
@@ -177,16 +177,16 @@ WaybarPopup {
                             width: parent.width
                             Text {
                                 text: modelData.appname
-                                color: "#a1a1aa"
+                                color: Theme.fgMuted
                                 font.pixelSize: 11
                                 width: parent.width - 24
                                 elide: Text.ElideRight
                             }
                             Text {
                                 text: "󰅖"
-                                font.family: "Symbols Nerd Font"
+                                font.family: Theme.fontIcon
                                 font.pixelSize: 14
-                                color: closeArea.containsMouse ? "#f38ba8" : "#6c7086"
+                                color: closeArea.containsMouse ? Theme.critical : Theme.fgDisabled
                                 MouseArea {
                                     id: closeArea
                                     anchors.fill: parent
@@ -198,7 +198,7 @@ WaybarPopup {
                         }
                         Text {
                             text: modelData.summary
-                            color: "#ffffff"
+                            color: Theme.fg
                             font.pixelSize: 13
                             font.bold: true
                             width: parent.width
@@ -207,7 +207,7 @@ WaybarPopup {
                         Text {
                             visible: modelData.body !== ""
                             text: modelData.body
-                            color: "#d4d4d8"
+                            color: Theme.fgSubtle
                             font.pixelSize: 12
                             width: parent.width
                             wrapMode: Text.Wrap

@@ -65,9 +65,9 @@ WaybarPopup {
         Keys.onEscapePressed: Qt.quit()
         
         radius: 10
-        color: "#73080808"
+        color: Theme.bgGlass
         border.width: 1
-        border.color: "#20ffffff"
+        border.color: Theme.border
 
         ScrollView {
             anchors.fill: parent
@@ -86,7 +86,7 @@ WaybarPopup {
                     text: "󱃾 Kubernetes"
                     font.pointSize: 12
                     font.bold: true
-                    color: "#ffffff"
+                    color: Theme.fg
                     anchors.left: parent.left
                 }
 
@@ -97,7 +97,7 @@ WaybarPopup {
                 Text {
                     text: "󰒋 Clústeres"
                     font.pointSize: 10
-                    color: "#a6adc8"
+                    color: Theme.fgMuted
                 }
 
                 Repeater {
@@ -106,14 +106,14 @@ WaybarPopup {
                         width: parent.width
                         height: 32
                         radius: 6
-                        color: mouseAreaCtx.containsMouse ? "#20ffffff" : "transparent"
+                        color: mouseAreaCtx.containsMouse ? Theme.border : "transparent"
                         
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             anchors.left: parent.left
                             anchors.leftMargin: 10
                             text: (modelData === root.currentContext ? "󰄬 " : "  ") + modelData
-                            color: modelData === root.currentContext ? "#89b4fa" : "#ffffff"
+                            color: modelData === root.currentContext ? Theme.accent : Theme.fg
                             font.bold: modelData === root.currentContext
                             font.pointSize: 10
                         }
@@ -137,7 +137,7 @@ WaybarPopup {
                 Text {
                     text: "󰋘 Namespaces (" + root.currentContext + ")"
                     font.pointSize: 10
-                    color: "#a6adc8"
+                    color: Theme.fgMuted
                 }
 
                 Repeater {
@@ -146,14 +146,14 @@ WaybarPopup {
                         width: parent.width
                         height: 32
                         radius: 6
-                        color: mouseAreaNs.containsMouse ? "#20ffffff" : "transparent"
+                        color: mouseAreaNs.containsMouse ? Theme.border : "transparent"
                         
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             anchors.left: parent.left
                             anchors.leftMargin: 10
                             text: (modelData === root.currentNamespace ? "󰄬 " : "  ") + modelData
-                            color: modelData === root.currentNamespace ? "#89b4fa" : "#ffffff"
+                            color: modelData === root.currentNamespace ? Theme.accent : Theme.fg
                             font.bold: modelData === root.currentNamespace
                             font.pointSize: 10
                         }

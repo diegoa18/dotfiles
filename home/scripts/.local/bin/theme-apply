@@ -191,6 +191,7 @@ def main() -> int:
 
     link_file(STATE_DIR / "waybar.css", Path.home() / ".config/waybar/colors.css")
     link_file(STATE_DIR / "dunst.conf", Path.home() / ".config/dunst/dunstrc.d/99-theme.conf")
+    link_file(STATE_DIR / "Theme.qml", Path.home() / ".config/quickshell/Theme.qml")
 
     print(f"Generated theme '{theme_name}' in {STATE_DIR}")
     return 0

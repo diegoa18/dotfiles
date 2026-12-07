@@ -24,7 +24,7 @@ Item {
     readonly property bool muted: AudioMixer.allMuted(liveNodes)
     readonly property int volumePercent: Math.round(audioVolume * 100)
     readonly property color volumeColor: liveNodes.length === 0 || muted
-        ? "#d4d4d8" : volumePercent > 100 ? "#f38ba8" : "#ffffff"
+        ? Theme.fgSubtle : volumePercent > 100 ? Theme.critical : Theme.fg
 
     implicitHeight: 64 + (subtitle.length > 0 ? 30 : 0)
 
@@ -40,7 +40,7 @@ Item {
             text: control.title
             textFormat: Text.PlainText
             elide: Text.ElideRight
-            color: "#ffffff"
+            color: Theme.fg
             font.pixelSize: control.titlePixelSize
             font.weight: Font.Bold
         }
@@ -70,12 +70,12 @@ Item {
 
                 contentItem: Text {
                     text: "\uf1de"
-                    font.family: "Symbols Nerd Font"
+                    font.family: Theme.fontIcon
                     font.pixelSize: 16
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                     color: control.mixerExpanded || mixerButton.hovered || mixerButton.activeFocus
-                        ? "#89b4fa" : "#ffffff"
+                        ? Theme.accent : Theme.fg
                 }
 
                 onClicked: control.mixerToggleRequested()
@@ -106,7 +106,7 @@ Item {
 
             background: Rectangle {
                 radius: 7
-                color: muteButton.hovered || muteButton.activeFocus ? "#18ffffff" : "transparent"
+                color: muteButton.hovered || muteButton.activeFocus ? Theme.borderSubtle : "transparent"
             }
 
             contentItem: Text {
@@ -115,7 +115,7 @@ Item {
                     : control.muted ? "󰝟"
                     : control.volumePercent < 34 ? ""
                     : control.volumePercent < 67 ? "" : ""
-                font.family: "Symbols Nerd Font"
+                font.family: Theme.fontIcon
                 font.pixelSize: 16
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
@@ -155,7 +155,7 @@ Item {
         textFormat: Text.PlainText
         elide: Text.ElideRight
         maximumLineCount: 1
-        color: "#ffffff"
+        color: Theme.fg
         font.pixelSize: 11
     }
 
@@ -184,7 +184,7 @@ Item {
                 text: control.subtitle
                 textFormat: Text.PlainText
                 elide: Text.ElideRight
-                color: control.outputsExpanded || outputButton.activeFocus ? "#89b4fa" : "#ffffff"
+                color: control.outputsExpanded || outputButton.activeFocus ? Theme.accent : Theme.fg
                 font.pixelSize: 11
             }
 
@@ -196,7 +196,7 @@ Item {
                 text: control.outputsExpanded ? "▴" : "▾"
                 horizontalAlignment: Text.AlignHCenter
                 color: control.outputsExpanded || outputButton.hovered || outputButton.activeFocus
-                    ? "#89b4fa" : "#ffffff"
+                    ? Theme.accent : Theme.fg
                 font.pixelSize: 14
             }
         }

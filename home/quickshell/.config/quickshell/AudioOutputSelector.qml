@@ -15,7 +15,7 @@ Column {
     Text {
         width: parent.width
         text: "Output device"
-        color: "#ffffff"
+        color: Theme.fg
         font.pixelSize: 13
         font.weight: Font.Medium
     }
@@ -54,8 +54,8 @@ Column {
 
                     background: Rectangle {
                         radius: 7
-                        color: output.current ? "#1889b4fa"
-                            : output.hovered || output.activeFocus ? "#18ffffff" : "transparent"
+                        color: output.current ? Theme.accentBg
+                            : output.hovered || output.activeFocus ? Theme.borderSubtle : "transparent"
                     }
 
                     contentItem: Item {
@@ -70,8 +70,8 @@ Column {
                             wrapMode: Text.Wrap
                             maximumLineCount: 2
                             elide: Text.ElideRight
-                            color: !output.enabled ? "#a1a1aa"
-                                : output.current ? "#89b4fa" : "#ffffff"
+                            color: !output.enabled ? Theme.fgMuted
+                                : output.current ? Theme.accent : Theme.fg
                             font.pixelSize: 12
                         }
 
@@ -81,7 +81,7 @@ Column {
                             anchors.verticalCenter: parent.verticalCenter
                             width: 18
                             text: output.current ? "✓" : ""
-                            color: "#89b4fa"
+                            color: Theme.accent
                             font.pixelSize: 14
                             horizontalAlignment: Text.AlignHCenter
                         }
@@ -102,7 +102,7 @@ Column {
                 visible: selector.nodes.length === 0
                 width: parent.width
                 text: selector.enabled ? "No audio outputs" : "Loading audio…"
-                color: "#ffffff"
+                color: Theme.fg
                 font.pixelSize: 12
             }
         }
