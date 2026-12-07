@@ -12,11 +12,11 @@ while true; do
 
     if [ "$status" = "Discharging" ]; then
         if [ "$capacity" -lt 10 ] && [ "$warned_10" -eq 0 ]; then
-            notify-send -u critical -i battery-caution "Batería crítica (${capacity}%)" "Conecta el cargador de inmediato."
+            notify-send -u critical "  Critical battery (${capacity}%)" "Connect charger immediately."
             warned_10=1
             warned_20=1
         elif [ "$capacity" -le 20 ] && [ "$warned_20" -eq 0 ]; then
-            notify-send -u normal -i battery-low "Batería baja (${capacity}%)" "Te queda poca carga."
+            notify-send -u normal "  Low battery (${capacity}%)" "Battery level is getting low."
             warned_20=1
         fi
     else
