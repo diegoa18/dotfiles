@@ -434,3 +434,6 @@ hl.window_rule({
 hl.bind("SUPER + D", hl.dsp.exec_cmd("~/.local/bin/rofi-display"))
 hl.bind("SUPER + SHIFT + M", hl.dsp.exec_cmd("hyprctl dispatch movewindow mon:+1"))
 hl.bind("SUPER + CTRL + M", hl.dsp.exec_cmd("hyprctl dispatch movecurrentworkspacetomonitor +1"))
+
+-- Theme selector
+hl.bind("SUPER + C", hl.dsp.exec_cmd("~/.local/bin/rofi-theme"))

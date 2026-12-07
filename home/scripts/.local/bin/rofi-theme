@@ -1,0 +1,34 @@
+#!/bin/bash
+
+set -euo pipefail
+
+SCRIPT_PATH=$(readlink -f "$0")
+REPO_ROOT=$(dirname "$(dirname "$(dirname "$(dirname "$(dirname "$SCRIPT_PATH")")")")")
+THEMES_DIR="$REPO_ROOT/themes"
+STATE_FILE="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/theme/current"
+
+CURRENT=""
+[ -f "$STATE_FILE" ] && CURRENT=$(tr -d '[:space:]' < "$STATE_FILE")
+
+OPTIONS=""
+for theme_json in "$THEMES_DIR"/*/theme.json; do
+    [ -f "$theme_json" ] || continue
+    name=$(basename "$(dirname "$theme_json")")
+    if [ "$name" = "$CURRENT" ]; then
+        OPTIONS+="󰄬  $name"$'\n'
+    else
+        OPTIONS+="󰏘  $name"$'\n'
+    fi
+done
+
+OPTIONS=$(printf '%s' "$OPTIONS" | sed '/^$/d')
+[ -z "$OPTIONS" ] && exit 0
+
+CHOICE=$(printf '%s\n' "$OPTIONS" | rofi -dmenu -i -p "Theme" -wayland-layer overlay)
+[ -z "$CHOICE" ] && exit 0
+
+SELECTED=$(printf '%s' "$CHOICE" | awk '{print $NF}')
+[ "$SELECTED" = "$CURRENT" ] && exit 0
+
+~/.local/bin/theme-apply "$SELECTED" --reload
+notify-send "󰏘  Theme" "Applied $SELECTED"
