@@ -1,3 +1,5 @@
+@import "colors.css";
+
 * {
 	font-family: sans-serif, "Symbols Nerd Font";
 	font-size: 13px;
@@ -9,8 +11,8 @@
 }
 
 window#waybar {
-	background: rgba(0, 0, 0, 1);
-	color: #ffffff;
+	background: @bg-bar;
+	color: @fg-ui;
 
 	transition-property: background-color;
 	transition-duration: 180ms;
@@ -18,7 +20,7 @@ window#waybar {
 
 window#waybar.empty,
 window#waybar.floating {
-	background: rgba(8, 8, 8, 0.45);
+	background: @bg-glass;
 }
 
 #custom-user,
@@ -44,48 +46,48 @@ window#waybar.floating {
 
 menuitem {
 	background: transparent;
-	color: #ffffff;
+	color: @fg-ui;
 
 	border-radius: 7px;
 	padding: 7px 12px;
 }
 
 menuitem:hover {
-	background: rgba(255, 255, 255, 0.06);
-	color: #ffffff;
+	background: @hover-ui;
+	color: @fg-ui;
 }
 
 menuitem:active {
-	background: rgba(137, 180, 250, 0.12);
-	color: #89b4fa;
+	background: @accent-bg;
+	color: @accent;
 }
 
 menuitem label,
 menuitem:hover label {
-	color: #ffffff;
+	color: @fg-ui;
 }
 
 menuitem:active label {
-	color: #89b4fa;
+	color: @accent;
 }
 
 separator {
-	background: rgba(255, 255, 255, 0.08);
+	background: @border-ui;
 	margin: 5px 4px;
 }
 
 tooltip {
-	background: rgba(8, 8, 8, 0.45);
-	color: #ffffff;
+	background: @bg-glass;
+	color: @fg-ui;
 
-	border: 1px solid rgba(255, 255, 255, 0.08);
+	border: 1px solid @border-ui;
 	border-radius: 10px;
 
 	padding: 6px 10px;
 }
 
 tooltip label {
-	color: #ffffff;
+	color: @fg-ui;
 }
 
 #custom-bluetooth {
@@ -94,11 +96,11 @@ tooltip label {
 }
 
 #custom-bluetooth.disabled {
-	color: #6c7086;
+	color: @fg-disabled;
 }
 
 #custom-bluetooth.connected {
-	color: #89b4fa;
+	color: @accent;
 }
 
 #tray {
@@ -115,8 +117,8 @@ tooltip label {
 }
 
 menu {
-	background-color: rgba(8, 8, 8, 0.45);
-	border: 1px solid rgba(255, 255, 255, 0.05);
+	background-color: @bg-glass;
+	border: 1px solid @border-menu;
 	border-radius: 10px;
 	padding: 5px;
 	margin-top: 5px;
@@ -128,17 +130,17 @@ menu menuitem {
 }
 
 menu menuitem:hover {
-	background-color: rgba(255, 255, 255, 0.1);
+	background-color: @hover-menu;
 }
 
 #custom-kubernetes.estudiante-daalvarez {
-    color: #89b4fa;
+	color: @accent;
 }
 
 #battery.warning:not(.charging) {
-    color: #f9e2af;
+	color: @warning;
 }
 
 #battery.critical:not(.charging) {
-    color: #f38ba8;
+	color: @critical;
 }

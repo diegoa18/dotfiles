@@ -1,3 +1,5 @@
+@import "~/.local/state/dotfiles/theme/rofi.rasi"
+
 configuration {
 	modes: "drun,filebrowser";
 	font: "JetBrains Mono 11";
@@ -9,26 +11,26 @@ configuration {
 
 * {
 	background-color: transparent;
-	text-color: #cdd6f4;
+	text-color: @fg-console;
 
-	border-color: #ffffff18;
-	separatorcolor: #ffffff14;
+	border-color: @border-col;
+	separatorcolor: @separator-col;
 
-	selected-normal-background: #ffffff10;
-	selected-normal-foreground: #cdd6f4;
+	selected-normal-background: @selected-bg;
+	selected-normal-foreground: @fg-console;
 
-	active-background: #89b4fa1c;
-	active-foreground: #cdd6f4;
+	active-background: @accent-bg;
+	active-foreground: @fg-console;
 
-	urgent-background: #f38ba81c;
-	urgent-foreground: #cdd6f4;
+	urgent-background: @critical-bg;
+	urgent-foreground: @fg-console;
 }
 
 window {
 	width: 600px;
-	background-color: #080808b8;
+	background-color: @bg-overlay;
 	border: 1px;
-	border-color: #ffffff18;
+	border-color: @border-col;
 	border-radius: 10px;
 	padding: 12px;
 }
@@ -51,12 +53,12 @@ inputbar {
 }
 
 prompt {
-	text-color: #89b4fa;
+	text-color: @accent;
 }
 
 entry {
-	text-color: #cdd6f4;
-	cursor-color: #89b4fa;
+	text-color: @fg-console;
+	cursor-color: @accent;
 }
 
 listview {
@@ -70,7 +72,7 @@ element {
 	spacing: 8px;
 	border-radius: 7px;
 	background-color: transparent;
-	text-color: #cdd6f4;
+	text-color: @fg-console;
 }
 
 element normal.normal,
@@ -80,22 +82,22 @@ element alternate.normal,
 element alternate.active,
 element alternate.urgent {
 	background-color: transparent;
-	text-color: #cdd6f4;
+	text-color: @fg-console;
 }
 
 element selected.normal {
-	background-color: #cdd6f410;
-	text-color: #cdd6f4;
+	background-color: @selected-bg;
+	text-color: @fg-console;
 }
 
 element selected.active {
-	background-color: #89b4fa1c;
-	text-color: #cdd6f4;
+	background-color: @accent-bg;
+	text-color: @fg-console;
 }
 
 element selected.urgent {
-	background-color: #f38ba81c;
-	text-color: #cdd6f4;
+	background-color: @critical-bg;
+	text-color: @fg-console;
 }
 
 element-text {
@@ -113,5 +115,5 @@ message {
 }
 
 textbox {
-	text-color: #7f849c;
+	text-color: @fg-muted;
 }

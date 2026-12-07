@@ -135,6 +135,13 @@ def main() -> int:
     (STATE_DIR / "ghostty.conf").write_text(generate_ghostty(theme), encoding="utf-8")
     (STATE_DIR / "Theme.qml").write_text(generate_quickshell(theme), encoding="utf-8")
 
+
+    waybar_link = Path.home() / ".config/waybar/colors.css"
+    waybar_link.parent.mkdir(parents=True, exist_ok=True)
+    if waybar_link.is_symlink() or waybar_link.exists():
+        waybar_link.unlink()
+    waybar_link.symlink_to(STATE_DIR / "waybar.css")
+
     print(f"Generated theme '{theme_name}' in {STATE_DIR}")
     return 0
 
