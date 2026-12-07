@@ -172,8 +172,8 @@ def generate_opencode(t: dict) -> str:
         "defs": {
             "white": ui["fg"],
             "text": con["fg"],
-            "subtext": con["palette"][7],
-            "muted": con["palette"][8],
+            "subtext": con["palette"][7] if t.get("mode", "dark") == "dark" else ui["fg_subtle"],
+            "muted": con["palette"][8] if t.get("mode", "dark") == "dark" else con["fg_muted"],
             "surface": "#181825" if t.get("mode", "dark") == "dark" else ui["surface"],
             "surface2": con["selection_bg"],
             "blue": c["accent"],
@@ -264,6 +264,7 @@ def reload_services() -> None:
     subprocess.Popen(["dunst"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     subprocess.run(["pkill", "-f", "quickshell -c default"], check=False)
     subprocess.Popen(["quickshell", "-c", "default"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.run(["pkill", "-USR2", "ghostty"], check=False)
 
 
 def main() -> int:

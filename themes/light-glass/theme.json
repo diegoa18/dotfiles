@@ -1,0 +1,72 @@
+{
+  "name": "light-glass",
+  "mode": "light",
+  "core": {
+    "accent": "#1e66f5",
+    "secondary": "#8839ef",
+    "cyan": "#179299",
+    "success": "#40a02b",
+    "warning": "#df8e1d",
+    "critical": "#d20f39",
+    "peach": "#fe640b",
+    "pink": "#ea76cb",
+    "radius": 10,
+    "radius_md": 8,
+    "radius_sm": 7,
+    "border_width": 1,
+    "icon_font": "Symbols Nerd Font"
+  },
+  "ui": {
+    "font": "sans-serif",
+    "bg_bar": "#eff1f5",
+    "bg_bar_alpha": 1.0,
+    "bg_glass": "#f5f7fa",
+    "bg_glass_alpha": 0.45,
+    "fg": "#11111b",
+    "fg_subtle": "#4c4f69",
+    "fg_muted": "#6c6f85",
+    "fg_disabled": "#9ca0b0",
+    "border": "#11111b",
+    "border_alpha": 0.14,
+    "border_subtle_alpha": 0.1,
+    "separator_alpha": 0.1,
+    "hover_alpha": 0.07,
+    "surface": "#dce0e8",
+    "surface_dark": "#ccd0da"
+  },
+  "console": {
+    "font": "JetBrains Mono",
+    "font_size": 11,
+    "bg": "#eff1f5",
+    "bg_opacity": 0.86,
+    "bg_overlay": "#eff1f5",
+    "bg_overlay_alpha": 0.72,
+    "fg": "#4c4f69",
+    "fg_muted": "#8c8fa1",
+    "selection_bg": "#ccd0da",
+    "cursor": "#dc8a78",
+    "cursor_text": "#eff1f5",
+    "palette": [
+      "#5c5f77",
+      "#d20f39",
+      "#40a02b",
+      "#df8e1d",
+      "#1e66f5",
+      "#ea76cb",
+      "#179299",
+      "#acb0be",
+      "#6c6f85",
+      "#d20f39",
+      "#40a02b",
+      "#df8e1d",
+      "#1e66f5",
+      "#ea76cb",
+      "#179299",
+      "#bcc0cc"
+    ]
+  },
+  "apps": {
+    "bat_theme": "Catppuccin-Latte",
+    "zed_mode": "light"
+  }
+}
