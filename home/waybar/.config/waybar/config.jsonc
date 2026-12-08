@@ -31,8 +31,8 @@
     "on-click": "~/.local/bin/system-info-popup"
   },
   "mpris": {
-    "format": "<span font_family=\"Symbols Nerd Font\">󰎈</span>  {artist} · {title}",
-    "format-paused": "<span font_family=\"Symbols Nerd Font\">󰏤</span>  {artist} · {title}",
+    "format": "<span font_family=\"Symbols Nerd Font\">󰎈</span>  {artist} · <span fgalpha=\"75%\">{title}</span>",
+    "format-paused": "<span font_family=\"Symbols Nerd Font\">󰏤</span>  <span fgalpha=\"65%\">{artist} · {title}</span>",
     "format-stopped": "",
     "max-length": 42,
     "ellipsize": "end",
@@ -104,7 +104,7 @@
     "on-click-middle": "~/.local/bin/waybar-pin unpin battery"
   },
   "custom/power": {
-    "format": "<span font_family=\"Symbols Nerd Font\">󰐥</span>",
+    "format": "<span font_family=\"Symbols Nerd Font\" font_weight=\"bold\">󰐥</span>",
     "tooltip": false,
     "on-click": "~/.local/bin/power-menu"
   },

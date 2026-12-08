@@ -49,6 +49,7 @@ window#waybar.floating {
 
 #custom-power {
     margin-right: 6px;
+    font-weight: 700;
 }
 
 #custom-user:hover,
