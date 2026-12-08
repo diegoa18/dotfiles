@@ -169,7 +169,7 @@ Scope {
             right: true
         }
         margins {
-            top: 42
+            top: 34
             right: 18
         }
         implicitWidth: 344
