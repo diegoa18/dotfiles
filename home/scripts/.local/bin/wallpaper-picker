@@ -1,0 +1,11 @@
+#!/bin/bash
+
+set -euo pipefail
+
+QML="$HOME/.config/quickshell/wallpaper-picker.qml"
+
+if pkill -f "quickshell -p $QML" 2>/dev/null; then
+    exit 0
+fi
+
+exec quickshell -p "$QML"

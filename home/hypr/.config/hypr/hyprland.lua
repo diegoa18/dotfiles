@@ -322,6 +322,11 @@ hl.bind(
 )
 
 hl.bind(
+	"SUPER + SHIFT + W",
+	hl.dsp.exec_cmd("~/.local/bin/wallpaper-picker")
+)
+
+hl.bind(
 	"SUPER + P",
 	hl.dsp.exec_cmd("~/.local/bin/toggle-power-profile")
 )
