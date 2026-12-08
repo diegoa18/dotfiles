@@ -14,12 +14,14 @@ CURRENT="$WALLPAPER_DIR/current"
 mkdir -p "$WALLPAPER_DIR"
 ln -sfn "$wallpaper" "$CURRENT"
 
-if pgrep -x hyprpaper >/dev/null; then
-    pkill -x hyprpaper
+if pgrep -x hyprpaper >/dev/null && hyprctl hyprpaper preload "$wallpaper" >/dev/null 2>&1; then
+    hyprctl hyprpaper wallpaper ",$wallpaper" >/dev/null 2>&1
+    hyprctl hyprpaper unload unused >/dev/null 2>&1 || true
+else
+    pkill -x hyprpaper 2>/dev/null || true
     sleep 0.2
+    hyprpaper >/dev/null 2>&1 &
 fi
-
-hyprpaper >/dev/null 2>&1 &
 
 if command -v notify-send >/dev/null 2>&1; then
     notify-send -i "$wallpaper" "Wallpaper" "$(basename "$wallpaper")"
