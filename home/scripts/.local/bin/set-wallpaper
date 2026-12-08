@@ -1,0 +1,26 @@
+#!/bin/bash
+
+set -euo pipefail
+
+wallpaper="${1:-}"
+if [ -z "$wallpaper" ] || [ ! -f "$wallpaper" ]; then
+    exit 1
+fi
+
+XDG_PICTURES_DIR="${XDG_PICTURES_DIR:-$HOME/Pictures}"
+WALLPAPER_DIR="$XDG_PICTURES_DIR/wallpaper"
+CURRENT="$WALLPAPER_DIR/current"
+
+mkdir -p "$WALLPAPER_DIR"
+ln -sfn "$wallpaper" "$CURRENT"
+
+if pgrep -x hyprpaper >/dev/null; then
+    pkill -x hyprpaper
+    sleep 0.2
+fi
+
+hyprpaper >/dev/null 2>&1 &
+
+if command -v notify-send >/dev/null 2>&1; then
+    notify-send -i "$wallpaper" "Wallpaper" "$(basename "$wallpaper")"
+fi

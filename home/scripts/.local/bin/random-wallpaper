@@ -4,7 +4,6 @@ set -euo pipefail
 
 XDG_PICTURES_DIR="${XDG_PICTURES_DIR:-$HOME/Pictures}"
 WALLPAPER_DIR="$XDG_PICTURES_DIR/wallpaper"
-CURRENT="$WALLPAPER_DIR/current"
 
 mkdir -p "$WALLPAPER_DIR"
 
@@ -25,25 +24,9 @@ wallpaper="$(
 
 if [ -z "$wallpaper" ]; then
     if command -v notify-send >/dev/null 2>&1; then
-        notify-send \
-            "Wallpaper" \
-            "No wallpapers found in $WALLPAPER_DIR"
+        notify-send "Wallpaper" "No wallpapers found in $WALLPAPER_DIR"
     fi
-
     exit 0
 fi
 
-ln -sfn "$wallpaper" "$CURRENT"
-
-if pgrep -x hyprpaper >/dev/null; then
-    pkill -x hyprpaper
-    sleep 0.2
-fi
-
-hyprpaper >/dev/null 2>&1 &
-
-if command -v notify-send >/dev/null 2>&1; then
-    notify-send \
-        "Wallpaper" \
-        "$(basename "$wallpaper")"
-fi
+exec "$HOME/.local/bin/set-wallpaper" "$wallpaper"
