@@ -10,7 +10,7 @@ if [ -z "$CONTEXTS" ]; then
 fi
 
 # Mostramos los contextos en Rofi para que el usuario seleccione
-SELECTED=$(echo "$CONTEXTS" | rofi -dmenu -i -p "󱃾 K8s Context")
+SELECTED=$(echo "$CONTEXTS" | rofi -dmenu -i -p "󱃾 K8s Context" -wayland-layer overlay)
 
 # Si el usuario seleccionó uno y no cerró Rofi
 if [ -n "$SELECTED" ]; then
