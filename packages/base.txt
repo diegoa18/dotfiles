@@ -1,22 +1,25 @@
 # Debian 13 (trixie) packages required by the desktop.
-# dependencies actually used by the dotfiles.
 # One package per line. Keep this list limited to runtime/deployment
+# dependencies actually used by the dotfiles.
 bat
 blueman
 bluez
 brightnessctl
 cliphist
-dunst
+dconf-cli
 eza
 fastfetch
 fd-find
 fonts-jetbrains-mono
+fonts-noto-color-emoji
 fzf
 gir1.2-nm-1.0
 gir1.2-secret-1
 gnome-keyring
 greetd
 grim
+imagemagick
+imv
 jq
 libnotify-bin
 libpam-gnome-keyring
@@ -31,6 +34,7 @@ procps
 python3
 python3-gi
 qml6-module-qt5compat-graphicaleffects
+qml6-module-qtquick-effects
 seahorse
 slurp
 stow
@@ -39,7 +43,6 @@ upower
 waybar
 wireplumber
 wl-clipboard
-wlsunset
 xdg-desktop-portal-gtk
 xwayland
 zsh

@@ -74,7 +74,6 @@ alias tree="eza -l --tree --git --icons --no-permissions --no-filesize --no-user
 eval "$(fzf --zsh)"
 
 
-export PATH="/home/diego/.local/bin:$PATH"
 
 # Búsqueda global de directorios y salto rápido con fzf + fd
 function fzf-cd-global() {

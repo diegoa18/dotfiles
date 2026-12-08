@@ -1,14 +1,18 @@
 #!/bin/bash
 set -euo pipefail
 
-pkill slurp || true
+pkill -x slurp 2>/dev/null || true
 
 XDG_PICTURES_DIR="${XDG_PICTURES_DIR:-$HOME/Pictures}"
 SCREENSHOT_DIR="$XDG_PICTURES_DIR/Screenshots"
 mkdir -p "$SCREENSHOT_DIR"
 file="$SCREENSHOT_DIR/screenshot-$(date +%Y-%m-%d_%H-%M-%S).png"
 
-if ~/.local/bin/grimblast --freeze copysave area "$file" >/dev/null 2>&1; then
+geometry="$(slurp 2>/dev/null || true)"
+[ -n "$geometry" ] || exit 0
+
+if grim -g "$geometry" "$file"; then
+    wl-copy < "$file"
     notify-send -i "$file" "󰄀  Screenshot" "Saved to ${file/#$HOME/~}"
 else
     rm -f "$file"

@@ -120,7 +120,6 @@
     "signal": 8
   },
   "backlight": {
-    "device": "intel_backlight",
     "format": "<span font_family=\"Symbols Nerd Font\">{icon}</span>  {percent}%",
     "format-icons": [
       "󰃞",

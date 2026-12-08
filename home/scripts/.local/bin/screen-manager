@@ -2,20 +2,21 @@
 set -euo pipefail
 
 ACTION="${1:-info}"
-NIGHT_LIGHT_FILE="/tmp/night_light_temp"
+NIGHT_LIGHT_FILE="${XDG_RUNTIME_DIR:-/tmp}/hyprsunset-night"
 
 case "$ACTION" in
     info)
         MAX=$(brightnessctl m)
         CURRENT=$(brightnessctl g)
         PERCENT=$(( CURRENT * 100 / MAX ))
-        
-        if pgrep -x "wlsunset" > /dev/null; then
+
+        if [ -f "$NIGHT_LIGHT_FILE" ]; then
             NL_STATE=$(cat "$NIGHT_LIGHT_FILE" 2>/dev/null || echo "4500")
+            [ -n "$NL_STATE" ] || NL_STATE="4500"
         else
             NL_STATE="Off"
         fi
-        
+
         echo "$PERCENT:$NL_STATE"
         ;;
     set-brightness)
@@ -24,18 +25,16 @@ case "$ACTION" in
         ;;
     set-nightlight)
         VAL="$2"
-        killall wlsunset || true
-        
         if [ "$VAL" != "off" ]; then
+            hyprctl hyprsunset temperature "$VAL" >/dev/null 2>&1 || true
             echo "$VAL" > "$NIGHT_LIGHT_FILE"
-            HIGH=$(( VAL + 1 ))
-            wlsunset -t "$VAL" -T "$HIGH" -S 12:00 -s 11:59 >/dev/null 2>&1 &
         else
+            hyprctl hyprsunset identity >/dev/null 2>&1 || true
             rm -f "$NIGHT_LIGHT_FILE"
         fi
         ;;
     toggle-nightlight)
-        if pgrep -x "wlsunset" > /dev/null; then
+        if [ -f "$NIGHT_LIGHT_FILE" ]; then
             "$0" set-nightlight off
         else
             "$0" set-nightlight 4500

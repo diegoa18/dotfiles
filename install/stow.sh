@@ -13,7 +13,7 @@ STOW_DIR="$DOTFILES_ROOT/home"
 
 STOW_PACKAGES=(
     bat
-    dunst
+    fontconfig
     ghostty
     git
     hypr
