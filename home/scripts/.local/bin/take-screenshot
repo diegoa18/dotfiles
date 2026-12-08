@@ -9,7 +9,7 @@ mkdir -p "$SCREENSHOT_DIR"
 file="$SCREENSHOT_DIR/screenshot-$(date +%Y-%m-%d_%H-%M-%S).png"
 
 if ~/.local/bin/grimblast --freeze copysave area "$file" >/dev/null 2>&1; then
-    notify-send "Screenshot" "Captura guardada en $file"
+    notify-send -i "$file" "󰄀  Screenshot" "Saved to ${file/#$HOME/~}"
 else
     rm -f "$file"
     exit 1
