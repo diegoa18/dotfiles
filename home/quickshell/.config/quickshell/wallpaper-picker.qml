@@ -109,24 +109,15 @@ PanelWindow {
             anchors.margins: 16
             spacing: 12
 
-            // Header: Título + Buscador + Botón Random
+            // Header minimalista
             Row {
                 width: parent.width
-                height: 36
-                spacing: 10
+                height: 34
+                spacing: 12
 
-                // Icono + Título + Contador
                 Row {
                     height: parent.height
                     spacing: 8
-
-                    Text {
-                        text: "󰸉"
-                        font.family: Theme.fontIcon
-                        font.pixelSize: 18
-                        color: Theme.accent
-                        anchors.verticalCenter: parent.verticalCenter
-                    }
 
                     Text {
                         text: "Wallpapers"
@@ -137,32 +128,23 @@ PanelWindow {
                         anchors.verticalCenter: parent.verticalCenter
                     }
 
-                    Rectangle {
-                        height: 20
-                        width: countText.implicitWidth + 12
-                        radius: 10
-                        color: Theme.hover
+                    Text {
+                        text: root.filteredWallpapers.length
+                        font.family: Theme.fontUi
+                        font.pixelSize: 12
+                        color: Theme.fgMuted
                         anchors.verticalCenter: parent.verticalCenter
-
-                        Text {
-                            id: countText
-                            anchors.centerIn: parent
-                            text: root.filteredWallpapers.length
-                            font.family: Theme.fontUi
-                            font.pixelSize: 11
-                            color: Theme.fgMuted
-                        }
                     }
                 }
 
-                // Buscador integrado
+                // Buscador discreto
                 Rectangle {
-                    width: parent.width - 252
+                    width: parent.width - 216
                     height: 32
                     radius: Theme.radiusSm
                     color: Theme.hover
                     border.width: 1
-                    border.color: searchInput.activeFocus ? Theme.accent : Theme.borderSubtle
+                    border.color: searchInput.activeFocus ? Theme.border : "transparent"
                     anchors.verticalCenter: parent.verticalCenter
                     Behavior on border.color { ColorAnimation { duration: Theme.animDuration } }
 
@@ -186,7 +168,7 @@ PanelWindow {
 
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: "Search wallpapers..."
+                                text: "Search..."
                                 font.family: Theme.fontUi
                                 font.pixelSize: 12
                                 color: Theme.fgMuted
@@ -200,7 +182,7 @@ PanelWindow {
                                 color: Theme.fg
                                 font.family: Theme.fontUi
                                 font.pixelSize: 12
-                                selectionColor: Theme.accentBg
+                                selectionColor: Theme.border
                                 clip: true
                                 focus: true
 
@@ -235,16 +217,17 @@ PanelWindow {
                     }
                 }
 
-                // Botón Random
+                // Botón Random (estilo ghost)
                 Rectangle {
-                    width: 86
+                    width: 84
                     height: 32
                     radius: Theme.radiusSm
                     color: randMouse.containsMouse ? Theme.hover : "transparent"
                     border.width: 1
-                    border.color: Theme.borderSubtle
+                    border.color: randMouse.containsMouse ? Theme.border : Theme.borderSubtle
                     anchors.verticalCenter: parent.verticalCenter
                     Behavior on color { ColorAnimation { duration: Theme.animDuration } }
+                    Behavior on border.color { ColorAnimation { duration: Theme.animDuration } }
 
                     Row {
                         anchors.centerIn: parent
@@ -254,7 +237,7 @@ PanelWindow {
                             text: "󰒟"
                             font.family: Theme.fontIcon
                             font.pixelSize: 13
-                            color: Theme.accent
+                            color: Theme.fgSubtle
                             anchors.verticalCenter: parent.verticalCenter
                         }
 
@@ -262,7 +245,7 @@ PanelWindow {
                             text: "Random"
                             font.family: Theme.fontUi
                             font.pixelSize: 12
-                            color: Theme.fg
+                            color: Theme.fgSubtle
                             anchors.verticalCenter: parent.verticalCenter
                         }
                     }
@@ -287,7 +270,7 @@ PanelWindow {
             // Estado vacío / cargando
             Item {
                 width: parent.width
-                height: parent.height - 62
+                height: parent.height - 60
                 visible: root.loading || root.filteredWallpapers.length === 0
 
                 Text {
@@ -299,11 +282,11 @@ PanelWindow {
                 }
             }
 
-            // Cuadrícula de miniaturas (3 columnas, 16:9)
+            // Cuadrícula limpia (3 columnas, 16:9)
             GridView {
                 id: grid
                 width: parent.width
-                height: parent.height - 62
+                height: parent.height - 60
                 visible: !root.loading && root.filteredWallpapers.length > 0
                 cellWidth: Math.floor(width / 3)
                 cellHeight: 168
@@ -325,10 +308,10 @@ PanelWindow {
                         anchors.margins: 6
                         radius: Theme.radiusSm
                         color: cardMouse.containsMouse || isSelected ? Theme.hover : "transparent"
-                        border.width: isSelected || isActive ? 1.5 : 1
+                        border.width: 1
                         border.color: isSelected
-                            ? Theme.accent
-                            : (isActive ? Theme.accent : Theme.borderSubtle)
+                            ? Theme.fgSubtle
+                            : (isActive ? Theme.border : "transparent")
                         Behavior on color { ColorAnimation { duration: Theme.animDuration } }
                         Behavior on border.color { ColorAnimation { duration: Theme.animDuration } }
 
@@ -341,7 +324,7 @@ PanelWindow {
                             Rectangle {
                                 width: parent.width
                                 height: parent.height - 22
-                                radius: 5
+                                radius: 6
                                 color: Theme.surfaceDark
                                 clip: true
 
@@ -355,27 +338,39 @@ PanelWindow {
                                     cache: true
                                 }
 
-                                // Badge discreto para el fondo actual
+                                // Indicador discreto de fondo activo
                                 Rectangle {
                                     visible: isActive
                                     anchors.top: parent.top
                                     anchors.right: parent.right
                                     anchors.margins: 6
                                     height: 18
-                                    width: activeLbl.implicitWidth + 10
+                                    width: activeRow.implicitWidth + 12
                                     radius: 9
                                     color: Theme.bgGlass
                                     border.width: 1
-                                    border.color: Theme.accent
+                                    border.color: Theme.border
 
-                                    Text {
-                                        id: activeLbl
+                                    Row {
+                                        id: activeRow
                                         anchors.centerIn: parent
-                                        text: "Active"
-                                        font.family: Theme.fontUi
-                                        font.pixelSize: 10
-                                        font.weight: Font.DemiBold
-                                        color: Theme.accent
+                                        spacing: 5
+
+                                        Rectangle {
+                                            width: 5
+                                            height: 5
+                                            radius: 3
+                                            color: Theme.fgSubtle
+                                            anchors.verticalCenter: parent.verticalCenter
+                                        }
+
+                                        Text {
+                                            text: "Active"
+                                            font.family: Theme.fontUi
+                                            font.pixelSize: 10
+                                            font.weight: Font.Medium
+                                            color: Theme.fgSubtle
+                                        }
                                     }
                                 }
                             }
@@ -387,7 +382,7 @@ PanelWindow {
                                 font.family: Theme.fontUi
                                 font.pixelSize: 11
                                 font.weight: isSelected || isActive ? Font.DemiBold : Font.Normal
-                                color: isSelected || isActive ? Theme.fg : Theme.fgSubtle
+                                color: isSelected || isActive ? Theme.fg : Theme.fgMuted
                                 elide: Text.ElideRight
                                 horizontalAlignment: Text.AlignHCenter
                             }
