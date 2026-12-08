@@ -51,6 +51,7 @@ WaybarPopup {
         anchors.fill: parent
         radius: 10
         color: Theme.bgGlass
+        GlassRim {}
         clip: true
         focus: true
         border.width: 1

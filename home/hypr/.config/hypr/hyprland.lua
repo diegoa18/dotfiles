@@ -19,10 +19,15 @@ hl.config({
 
 		blur = {
 			enabled = true,
-			size = 12,
+			size = 10,
 			passes = 3,
 			new_optimizations = true,
 			popups = true,
+			noise = 0.015,
+			contrast = 0.95,
+			brightness = 0.90,
+			vibrancy = 0.18,
+			vibrancy_darkness = 0.20,
 		},
 	},
 
@@ -61,7 +66,6 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("~/.local/bin/random-wallpaper")
 	hl.exec_cmd("sh -c '[ -f ~/.local/state/dotfiles/theme/current ] || ~/.local/bin/theme-apply dark-oled'")
 	hl.exec_cmd("~/.local/bin/waybar-session start")
-	hl.exec_cmd("dunst")
 	hl.exec_cmd("~/.local/bin/battery-notify")
 	hl.exec_cmd("env LANG=C.UTF-8 LC_ALL=C.UTF-8 /usr/libexec/polkit-mate-authentication-agent-1")
 	hl.exec_cmd("~/.local/bin/network-keyring-agent")

@@ -34,6 +34,7 @@ WaybarPopup {
 
         color: Theme.bgGlass
 
+        GlassRim {}
         border.width: 1
         border.color: Theme.borderSubtle
 

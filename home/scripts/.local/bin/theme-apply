@@ -102,6 +102,9 @@ def generate_quickshell(t: dict) -> str:
         f'    readonly property color bgGlass: "{hex_argb(ui["bg_glass"], ui["bg_glass_alpha"])}"',
         f'    readonly property color border: "{hex_argb(ui["border"], ui["border_alpha"])}"',
         f'    readonly property color borderSubtle: "{hex_argb(ui["border"], ui["border_subtle_alpha"])}"',
+        f'    readonly property color rimLight: "{"#2bffffff" if t.get("mode", "dark") == "dark" else "#99ffffff"}"',
+        f'    readonly property color glassSheen: "{"#10ffffff" if t.get("mode", "dark") == "dark" else "#33ffffff"}"',
+        f'    readonly property int animDuration: 120',
         f'    readonly property color hover: "{hex_argb(ui["border"], ui["hover_alpha"])}"',
         f'    readonly property color fg: "{ui["fg"]}"',
         f'    readonly property color fgSubtle: "{ui["fg_subtle"]}"',
@@ -260,8 +263,6 @@ def link_file(src: Path, dst: Path) -> None:
 
 def reload_services() -> None:
     subprocess.run(["systemctl", "--user", "restart", "waybar"], check=False)
-    subprocess.run(["pkill", "dunst"], check=False)
-    subprocess.Popen(["dunst"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     subprocess.run(["pkill", "-f", "quickshell -c default"], check=False)
     subprocess.Popen(["quickshell", "-c", "default"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     subprocess.run(["pkill", "-USR2", "ghostty"], check=False)

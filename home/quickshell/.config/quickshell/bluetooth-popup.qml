@@ -51,6 +51,7 @@ WaybarPopup {
         anchors.fill: parent
         radius: 10
         color: Theme.bgGlass
+        GlassRim {}
         border.width: 1
         border.color: Theme.border
 
@@ -122,7 +123,7 @@ WaybarPopup {
                     height: 48
                     radius: 8
                     color: mouseArea.containsMouse ? Theme.hover : "transparent"
-
+                    Behavior on color { ColorAnimation { duration: Theme.animDuration } }
                     Row {
                         anchors.fill: parent
                         anchors.margins: 12
@@ -186,6 +187,7 @@ WaybarPopup {
                 height: 36
                 radius: 8
                 color: scanMouseArea.containsMouse ? Theme.hover : "transparent"
+                Behavior on color { ColorAnimation { duration: Theme.animDuration } }
                 visible: root.state.powered
 
                 Text {
