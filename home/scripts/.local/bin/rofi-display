@@ -6,7 +6,8 @@ MONITORS_JSON=$(hyprctl monitors all -j)
 INT=$(echo "$MONITORS_JSON" | jq -r '.[] | select(.name | test("^(eDP|LVDS)")) | .name' | head -n 1)
 EXT=$(echo "$MONITORS_JSON" | jq -r '.[] | select(.name | test("^(eDP|LVDS)") | not) | .name' | head -n 1)
 
-DND_PAUSED=$(dunstctl is-paused)
+DND_FILE="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/dnd"
+DND_PAUSED=$([ -f "$DND_FILE" ] && cat "$DND_FILE" || echo "false")
 if [ "$DND_PAUSED" = "true" ]; then
     DND_OPT="󰂚  Disable Presentation Mode (DND Off)"
 else
@@ -56,10 +57,10 @@ case "$CHOICE" in
     *"Enable Presentation Mode"*)
         notify-send "󰂛  Presentation Mode" "Notifications paused (DND On)"
         sleep 1.5
-        dunstctl set-paused true
+        mkdir -p "$(dirname "$DND_FILE")" && echo "true" > "$DND_FILE"
         ;;
     *"Disable Presentation Mode"*)
-        dunstctl set-paused false
+        mkdir -p "$(dirname "$DND_FILE")" && echo "false" > "$DND_FILE"
         notify-send "󰂚  Presentation Mode" "Notifications resumed (DND Off)"
         ;;
 esac

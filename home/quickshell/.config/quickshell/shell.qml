@@ -58,6 +58,7 @@ PanelWindow {
         anchors.fill: parent
         radius: 10
         color: Theme.bgGlass
+        GlassRim {}
         border.width: 1
         border.color: Theme.border
 
@@ -100,4 +101,6 @@ PanelWindow {
             }
         }
     }
+
+    NotificationToasts {}
 }

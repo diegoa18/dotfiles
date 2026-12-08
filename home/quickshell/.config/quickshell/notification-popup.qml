@@ -25,7 +25,7 @@ WaybarPopup {
 
     Process {
         id: dunstHistory
-        command: ["dunstctl", "history"]
+        command: ["sh", "-c", "[ -f \"$HOME/.local/state/dotfiles/notifications.json\" ] && cat \"$HOME/.local/state/dotfiles/notifications.json\" || echo \"[]\""]
         running: true
         
         stdout: StdioCollector {
@@ -34,15 +34,15 @@ WaybarPopup {
         
         onExited: {
             try {
-                const json = JSON.parse(historyCollector.text);
-                const notifs = json.data[0] || [];
+                const notifs = JSON.parse(historyCollector.text) || [];
+                
                 
                 root.notifications = notifs.map(n => ({
-                    id: n.id?.data || 0,
-                    appname: n.appname?.data || "System",
-                    summary: n.summary?.data || "",
-                    body: (n.body?.data || "").replace(/<[^>]*>?/gm, ''),
-                    timestamp: n.timestamp?.data || 0
+                    id: n.id || 0,
+                    appname: n.appname || "System",
+                    summary: n.summary || "",
+                    body: (n.body || "").replace(/<[^>]*>?/gm, ''),
+                    timestamp: n.timestamp || 0
                 })).filter(n => {
                     const app = n.appname.toLowerCase();
                     const sum = n.summary;
@@ -61,12 +61,12 @@ WaybarPopup {
     }
 
     function clearHistory() {
-        Quickshell.execDetached(["dunstctl", "history-clear"]);
+        Quickshell.execDetached(["sh", "-c", "printf '[]' > \"$HOME/.local/state/dotfiles/notifications.json\""]);
         root.notifications = [];
     }
 
     function closeNotification(id) {
-        Quickshell.execDetached(["dunstctl", "history-rm", id.toString()]);
+        Quickshell.execDetached(["python3", "-c", "import json, os, sys; p=os.path.expanduser('~/.local/state/dotfiles/notifications.json'); d=[x for x in json.load(open(p)) if str(x.get('id'))!=sys.argv[1]]; json.dump(d, open(p,'w'))", id.toString()]);
         root.notifications = root.notifications.filter(n => n.id !== id);
     }
 
@@ -74,6 +74,7 @@ WaybarPopup {
         anchors.fill: parent
         radius: 10
         color: Theme.bgGlass
+        GlassRim {}
         border.width: 1
         border.color: Theme.border
         
@@ -162,6 +163,7 @@ WaybarPopup {
                     height: col.implicitHeight + 20
                     radius: 8
                     color: mouseArea.containsMouse ? Theme.hover : "#08ffffff"
+                    Behavior on color { ColorAnimation { duration: Theme.animDuration } }
                     border.width: 1
                     border.color: "#10ffffff"
 
