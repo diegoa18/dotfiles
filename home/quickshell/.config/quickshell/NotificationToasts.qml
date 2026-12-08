@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Effects
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
@@ -245,26 +246,45 @@ Scope {
                                 anchors.rightMargin: 12
                                 spacing: 10
 
-                                Rectangle {
+                                Item {
                                     id: thumbFrame
                                     visible: model.imageUrl !== ""
                                     width: 44
                                     height: 44
-                                    radius: 6
-                                    color: Theme.surfaceDark
-                                    border.width: 1
-                                    border.color: Theme.borderSubtle
                                     anchors.verticalCenter: parent.verticalCenter
-                                    clip: true
 
                                     Image {
+                                        id: thumbImg
                                         anchors.fill: parent
-                                        anchors.margins: 1
                                         source: model.imageUrl
                                         fillMode: Image.PreserveAspectCrop
                                         sourceSize.width: 88
                                         sourceSize.height: 88
                                         asynchronous: true
+                                        visible: false
+                                    }
+
+                                    Rectangle {
+                                        id: thumbMask
+                                        anchors.fill: parent
+                                        radius: Theme.radiusSm
+                                        visible: false
+                                        layer.enabled: true
+                                    }
+
+                                    MultiEffect {
+                                        anchors.fill: thumbImg
+                                        source: thumbImg
+                                        maskEnabled: true
+                                        maskSource: thumbMask
+                                    }
+
+                                    Rectangle {
+                                        anchors.fill: parent
+                                        radius: Theme.radiusSm
+                                        color: "transparent"
+                                        border.width: 1
+                                        border.color: Theme.borderSubtle
                                     }
                                 }
 
