@@ -5,21 +5,18 @@ import Quickshell.Hyprland
 WaybarPopup {
     id: root
 
-    preferredPopupWidth: 320
-    preferredPopupHeight: 300
+    preferredPopupWidth: 296
+    preferredPopupHeight: 288
 
     color: "transparent"
-
     exclusionMode: ExclusionMode.Ignore
     aboveWindows: true
     focusable: true
 
     HyprlandFocusGrab {
         id: focusGrab
-
         windows: [root]
         active: true
-
         onCleared: Qt.quit()
     }
 
@@ -31,7 +28,6 @@ WaybarPopup {
             "May", "June", "July", "August",
             "September", "October", "November", "December"
         ]
-
         return months[month]
     }
 
@@ -44,217 +40,187 @@ WaybarPopup {
     }
 
     function previousMonth() {
-        displayedDate = new Date(
-            displayedDate.getFullYear(),
-            displayedDate.getMonth() - 1,
-            1
-        )
+        displayedDate = new Date(displayedDate.getFullYear(), displayedDate.getMonth() - 1, 1)
     }
 
     function nextMonth() {
-        displayedDate = new Date(
-            displayedDate.getFullYear(),
-            displayedDate.getMonth() + 1,
-            1
-        )
+        displayedDate = new Date(displayedDate.getFullYear(), displayedDate.getMonth() + 1, 1)
     }
 
     function today() {
         displayedDate = new Date()
     }
 
-    Keys.onEscapePressed: {
-        Qt.quit()
-    }
+    Keys.onEscapePressed: Qt.quit()
 
     Rectangle {
         anchors.fill: parent
-
-        radius: 10
+        radius: Theme.radius
         color: Theme.bgGlass
-
-        border.width: 1
+        border.width: Theme.borderWidth
         border.color: Theme.borderSubtle
+
+        GlassRim {}
 
         Column {
             anchors.fill: parent
-            anchors.margins: 12
-            spacing: 10
+            anchors.margins: 16
+            spacing: 12
 
+            // Header: <  December 2026  >
             Row {
                 width: parent.width
-                height: 32
+                height: 28
 
-                Text {
-                    width: 32
-                    height: parent.height
+                Rectangle {
+                    width: 28
+                    height: 28
+                    radius: 14
+                    color: prevArea.containsMouse ? Theme.hover : "transparent"
+                    Behavior on color { ColorAnimation { duration: Theme.animDuration } }
 
-                    text: "‹"
-
-                    color: Theme.fg
-                    font.pixelSize: 24
-
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
+                    Text {
+                        anchors.centerIn: parent
+                        text: "‹"
+                        color: prevArea.containsMouse ? Theme.fg : Theme.fgMuted
+                        font.pixelSize: 18
+                        Behavior on color { ColorAnimation { duration: Theme.animDuration } }
+                    }
 
                     MouseArea {
+                        id: prevArea
                         anchors.fill: parent
-
-                        onClicked: {
-                            root.previousMonth()
-                        }
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: root.previousMonth()
                     }
                 }
 
-                Text {
-                    width: parent.width - 64
+                Item {
+                    width: parent.width - 56
                     height: parent.height
 
-                    text:
-                        root.monthName(root.displayedDate.getMonth())
-                        + " "
-                        + root.displayedDate.getFullYear()
-
-                    color: Theme.fg
-                    font.pixelSize: 15
-                    font.bold: true
-
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
-                }
-
-                Text {
-                    width: 32
-                    height: parent.height
-
-                    text: "›"
-
-                    color: Theme.fg
-                    font.pixelSize: 24
-
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
+                    Text {
+                        anchors.centerIn: parent
+                        text: root.monthName(root.displayedDate.getMonth()) + " " + root.displayedDate.getFullYear()
+                        color: titleArea.containsMouse ? Theme.accent : Theme.fg
+                        font.pixelSize: 14
+                        font.weight: Font.DemiBold
+                        Behavior on color { ColorAnimation { duration: Theme.animDuration } }
+                    }
 
                     MouseArea {
+                        id: titleArea
                         anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: root.today()
+                    }
+                }
 
-                        onClicked: {
-                            root.nextMonth()
-                        }
+                Rectangle {
+                    width: 28
+                    height: 28
+                    radius: 14
+                    color: nextArea.containsMouse ? Theme.hover : "transparent"
+                    Behavior on color { ColorAnimation { duration: Theme.animDuration } }
+
+                    Text {
+                        anchors.centerIn: parent
+                        text: "›"
+                        color: nextArea.containsMouse ? Theme.fg : Theme.fgMuted
+                        font.pixelSize: 18
+                        Behavior on color { ColorAnimation { duration: Theme.animDuration } }
+                    }
+
+                    MouseArea {
+                        id: nextArea
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: root.nextMonth()
                     }
                 }
             }
 
+            // Días de la semana (jerarquía secundaria)
             Grid {
                 width: parent.width
                 columns: 7
                 rows: 1
 
                 Repeater {
-                    model: [
-                        "Su", "Mo", "Tu", "We", "Th",
-                        "Fr", "Sa"
-                    ]
+                    model: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"]
 
                     delegate: Text {
                         width: parent.width / 7
-                        height: 24
-
+                        height: 20
                         text: modelData
-
-                        color: Theme.fg
+                        color: Theme.fgMuted
                         font.pixelSize: 11
-
+                        font.weight: Font.Medium
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                     }
                 }
             }
 
+            // Grilla de días
             Grid {
                 id: calendarGrid
-
                 width: parent.width
-                height: 175
-
+                height: 192
                 columns: 7
                 rows: 6
 
-                property int days:
-                    root.daysInMonth(
-                        root.displayedDate.getFullYear(),
-                        root.displayedDate.getMonth()
-                    )
-
-                property int start:
-                    root.firstDay(
-                        root.displayedDate.getFullYear(),
-                        root.displayedDate.getMonth()
-                    )
+                property int days: root.daysInMonth(root.displayedDate.getFullYear(), root.displayedDate.getMonth())
+                property int start: root.firstDay(root.displayedDate.getFullYear(), root.displayedDate.getMonth())
 
                 Repeater {
                     model: 42
 
-                    delegate: Rectangle {
+                    delegate: Item {
                         width: calendarGrid.width / 7
                         height: calendarGrid.height / 6
 
-                        radius: 7
-
-                        property int dayIndex:
-                            index - calendarGrid.start
-
-                        property bool validDay:
-                            dayIndex >= 1 &&
-                            dayIndex <= calendarGrid.days
-
+                        property int dayIndex: index - calendarGrid.start
+                        property bool validDay: dayIndex >= 1 && dayIndex <= calendarGrid.days
                         property bool isToday:
                             validDay &&
                             dayIndex === new Date().getDate() &&
                             root.displayedDate.getMonth() === new Date().getMonth() &&
                             root.displayedDate.getFullYear() === new Date().getFullYear()
 
-                        color: mouseArea.containsMouse
-                            ? "#0fffffff"
-                            : isToday
-                                ? "#1489b4fa"
-                                : "transparent"
-
-                        Text {
-                            anchors.fill: parent
-
-                            text: validDay ? dayIndex : ""
+                        Rectangle {
+                            anchors.centerIn: parent
+                            width: 30
+                            height: 30
+                            radius: 15
+                            visible: validDay
 
                             color: isToday
-                                ? Theme.accent
-                                : Theme.fg
+                                ? Theme.accentBg
+                                : mouseArea.containsMouse ? Theme.hover : "transparent"
+                            border.width: isToday ? 1 : 0
+                            border.color: Theme.accent
+                            Behavior on color { ColorAnimation { duration: Theme.animDuration } }
 
-                            font.pixelSize: 12
+                            Text {
+                                anchors.centerIn: parent
+                                text: dayIndex
+                                color: isToday ? Theme.accent : Theme.fg
+                                font.pixelSize: 12
+                                font.weight: isToday ? Font.DemiBold : Font.Normal
+                            }
 
-                            horizontalAlignment: Text.AlignHCenter
-                            verticalAlignment: Text.AlignVCenter
-                        }
-
-                        MouseArea {
-                            id: mouseArea
-
-                            anchors.fill: parent
-                            hoverEnabled: true
+                            MouseArea {
+                                id: mouseArea
+                                anchors.fill: parent
+                                hoverEnabled: true
+                            }
                         }
                     }
                 }
-            }
-
-            Text {
-                width: parent.width
-                height: 20
-
-                text: "Esc to close"
-
-                color: Theme.fg
-                font.pixelSize: 9
-
-                horizontalAlignment: Text.AlignHCenter
             }
         }
     }
