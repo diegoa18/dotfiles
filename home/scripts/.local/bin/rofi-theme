@@ -31,4 +31,5 @@ SELECTED=$(printf '%s' "$CHOICE" | awk '{print $NF}')
 [ "$SELECTED" = "$CURRENT" ] && exit 0
 
 ~/.local/bin/theme-apply "$SELECTED" --reload
+sleep 0.8
 notify-send "󰏘  Theme" "Applied $SELECTED"
