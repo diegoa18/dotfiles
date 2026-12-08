@@ -1,146 +1,150 @@
 @import "colors.css";
 
 * {
-	font-family: sans-serif, "Symbols Nerd Font";
-	font-size: 13px;
+    font-family: sans-serif, "Symbols Nerd Font";
+    font-size: 13px;
 
-	border: none;
-	border-radius: 0;
-	box-shadow: none;
-	text-shadow: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
 }
 
 window#waybar {
-	background: @bg-bar;
-	color: @fg-ui;
+    background: @bg-bar;
+    color: @fg-ui;
+    border-bottom: 1px solid transparent;
 
-	transition-property: background-color;
-	transition-duration: 180ms;
+    transition-property: background-color, border-color;
+    transition-duration: 180ms;
 }
 
 window#waybar.empty,
 window#waybar.floating {
-	background: @bg-glass;
+    background: @bg-glass;
+    border-bottom: 1px solid @border-ui;
 }
 
 #custom-user,
-#clock {
-	padding: 0 14px;
-}
-
 #mpris,
+#clock,
 #custom-kubernetes,
-#tray,
 #pulseaudio,
 #network,
 #battery,
+#custom-bluetooth,
+#backlight,
 #custom-controlcenter,
 #custom-power {
-	padding: 0 10px;
+    padding: 0 10px;
+    margin: 2px 1px;
+    border-radius: 6px;
+    transition: background-color 140ms ease, color 140ms ease;
 }
 
-#custom-controlcenter,
+#custom-user {
+    margin-left: 6px;
+    font-weight: 600;
+}
+
 #custom-power {
-	padding-right: 14px;
+    margin-right: 6px;
+}
+
+#custom-user:hover,
+#mpris:hover,
+#clock:hover,
+#custom-kubernetes:hover,
+#pulseaudio:hover,
+#network:hover,
+#battery:hover,
+#custom-bluetooth:hover,
+#backlight:hover,
+#custom-controlcenter:hover,
+#custom-power:hover {
+    background: @hover-ui;
 }
 
 menuitem {
-	background: transparent;
-	color: @fg-ui;
+    background: transparent;
+    color: @fg-ui;
 
-	border-radius: 7px;
-	padding: 7px 12px;
+    border-radius: 7px;
+    padding: 7px 12px;
 }
 
 menuitem:hover {
-	background: @hover-ui;
-	color: @fg-ui;
+    background: @hover-ui;
+    color: @fg-ui;
 }
 
 menuitem:active {
-	background: @accent-bg;
-	color: @accent;
+    background: @hover-ui;
+    color: @fg-ui;
 }
 
 menuitem label,
 menuitem:hover label {
-	color: @fg-ui;
-}
-
-menuitem:active label {
-	color: @accent;
+    color: @fg-ui;
 }
 
 separator {
-	background: @border-ui;
-	margin: 5px 4px;
+    background: @border-ui;
+    margin: 5px 4px;
 }
 
 tooltip {
-	background: @bg-glass;
-	color: @fg-ui;
+    background: @bg-glass;
+    color: @fg-ui;
 
-	border: 1px solid @border-ui;
-	border-radius: 10px;
+    border: 1px solid @border-ui;
+    border-radius: 10px;
 
-	padding: 6px 10px;
+    padding: 6px 10px;
 }
 
 tooltip label {
-	color: @fg-ui;
-}
-
-#custom-bluetooth {
-	padding: 0 10px;
-	margin: 0 2px;
+    color: @fg-ui;
 }
 
 #custom-bluetooth.disabled {
-	color: @fg-disabled;
-}
-
-#custom-bluetooth.connected {
-	color: @accent;
+    color: @fg-disabled;
 }
 
 #tray {
-	padding: 0 10px;
-	background-color: transparent;
+    padding: 0 8px;
+    background-color: transparent;
 }
 
 #tray > .passive {
-	-gtk-icon-effect: dim;
+    -gtk-icon-effect: dim;
 }
 
 #tray > .needs-attention {
-	-gtk-icon-effect: highlight;
+    -gtk-icon-effect: highlight;
 }
 
 menu {
-	background-color: @bg-glass;
-	border: 1px solid @border-menu;
-	border-radius: 10px;
-	padding: 5px;
-	margin-top: 5px;
+    background-color: @bg-glass;
+    border: 1px solid @border-menu;
+    border-radius: 10px;
+    padding: 5px;
+    margin-top: 5px;
 }
 
 menu menuitem {
-	padding: 5px 10px;
-	border-radius: 5px;
+    padding: 5px 10px;
+    border-radius: 5px;
 }
 
 menu menuitem:hover {
-	background-color: @hover-menu;
-}
-
-#custom-kubernetes.estudiante-daalvarez {
-	color: @accent;
+    background-color: @hover-menu;
 }
 
 #battery.warning:not(.charging) {
-	color: @warning;
+    color: @warning;
 }
 
 #battery.critical:not(.charging) {
-	color: @critical;
+    color: @critical;
 }

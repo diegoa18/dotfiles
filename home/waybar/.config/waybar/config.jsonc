@@ -1,7 +1,7 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 24,
+  "height": 26,
   "spacing": 0,
   "modules-left": [
     "custom/user",
@@ -31,10 +31,10 @@
     "on-click": "~/.local/bin/system-info-popup"
   },
   "mpris": {
-    "format": "♪ {artist} · {title}",
-    "format-paused": "⏸ {artist} · {title}",
+    "format": "<span font_family=\"Symbols Nerd Font\">󰎈</span>  {artist} · {title}",
+    "format-paused": "<span font_family=\"Symbols Nerd Font\">󰏤</span>  {artist} · {title}",
     "format-stopped": "",
-    "max-length": 40,
+    "max-length": 42,
     "ellipsize": "end",
     "tooltip-format": "{player}\n{artist} · {title}",
     "on-click": "~/.local/bin/mpris-popup",
@@ -44,19 +44,19 @@
     "format": ""
   },
   "clock": {
-    "format": "{:%A %d | %B · %H:%M}",
+    "format": "{:%a %d %b · %H:%M}",
     "tooltip": false,
     "on-click": "~/.local/bin/calendar-popup",
     "on-click-right": "~/.local/bin/notification-popup"
   },
   "custom/controlcenter": {
-    "format": "▼",
+    "format": "<span font_family=\"Symbols Nerd Font\"></span>",
     "tooltip": false,
     "on-click": "~/.local/bin/control-center-popup"
   },
   "pulseaudio": {
-    "format": "{icon} {volume}%",
-    "format-muted": "<span font_family=\"Symbols Nerd Font\">󰝟</span> Muted",
+    "format": "{icon}  {volume}%",
+    "format-muted": "<span font_family=\"Symbols Nerd Font\">󰝟</span>  <span fgalpha=\"65%\">Muted</span>",
     "format-icons": {
       "default": [
         "<span font_family=\"Symbols Nerd Font\"></span>",
@@ -88,10 +88,10 @@
       "warning": 20,
       "critical": 9
     },
-    "format": "{icon} {capacity}%",
-    "format-charging": "<span font_family=\"Symbols Nerd Font\" rise=\"1800\"></span> {capacity}%",
-    "format-plugged": "<span font_family=\"Symbols Nerd Font\" rise=\"1800\"></span> {capacity}%",
-    "format-full": "<span font_family=\"Symbols Nerd Font\" rise=\"1800\"></span> {capacity}%",
+    "format": "{icon}  {capacity}%",
+    "format-charging": "<span font_family=\"Symbols Nerd Font\" rise=\"1800\"></span>  {capacity}%",
+    "format-plugged": "<span font_family=\"Symbols Nerd Font\" rise=\"1800\"></span>  {capacity}%",
+    "format-full": "<span font_family=\"Symbols Nerd Font\" rise=\"1800\"></span>  {capacity}%",
     "format-icons": [
       "<span font_family=\"Symbols Nerd Font\" rise=\"1800\"></span>",
       "<span font_family=\"Symbols Nerd Font\" rise=\"1800\"></span>",
@@ -104,7 +104,7 @@
     "on-click-middle": "~/.local/bin/waybar-pin unpin battery"
   },
   "custom/power": {
-    "format": "⏻",
+    "format": "<span font_family=\"Symbols Nerd Font\">󰐥</span>",
     "tooltip": false,
     "on-click": "~/.local/bin/power-menu"
   },
@@ -112,7 +112,7 @@
     "exec": "~/.local/bin/bluetooth-popup-service --waybar",
     "return-type": "json",
     "interval": "once",
-    "format": "<span font_family=\"Symbols Nerd Font\"></span> {}",
+    "format": "<span font_family=\"Symbols Nerd Font\"></span>  {}",
     "on-click": "~/.local/bin/bluetooth-popup",
     "on-click-right": "~/.local/bin/bluetooth-popup-service --toggle",
     "on-click-middle": "~/.local/bin/waybar-pin unpin custom/bluetooth",
@@ -121,7 +121,7 @@
   },
   "backlight": {
     "device": "intel_backlight",
-    "format": "<span font_family=\"Symbols Nerd Font\">{icon}</span> {percent}%",
+    "format": "<span font_family=\"Symbols Nerd Font\">{icon}</span>  {percent}%",
     "format-icons": [
       "󰃞",
       "󰃟",
@@ -134,8 +134,8 @@
     "tooltip": true
   },
   "tray": {
-    "icon-size": 18,
-    "spacing": 10
+    "icon-size": 16,
+    "spacing": 8
   },
   "custom/kubernetes": {
     "exec": "~/.local/bin/k8s-context",
