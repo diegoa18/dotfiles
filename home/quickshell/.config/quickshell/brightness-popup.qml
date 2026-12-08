@@ -79,6 +79,8 @@ WaybarPopup {
                 Slider {
                     id: brightSlider
                     width: parent.width
+                    height: 20
+                    padding: 0
                     from: 1
                     to: 100
                     value: Data.currentBrightness
@@ -91,24 +93,21 @@ WaybarPopup {
                         implicitHeight: 6
                         width: brightSlider.availableWidth
                         height: implicitHeight
-                        radius: 3
-                        color: Theme.surface
+                        radius: height / 2
+                        color: Theme.border
 
                         Rectangle {
-                            width: brightSlider.visualPosition * parent.width
+                            width: Math.max(height, brightSlider.visualPosition * parent.width)
                             height: parent.height
-                            color: Theme.accent
-                            radius: 3
+                            radius: height / 2
+                            color: Theme.fg
+                            opacity: brightSlider.pressed ? 1.0 : 0.92
                         }
                     }
 
-                    handle: Rectangle {
-                        x: brightSlider.leftPadding + brightSlider.visualPosition * (brightSlider.availableWidth - width)
-                        y: brightSlider.topPadding + brightSlider.availableHeight / 2 - height / 2
-                        implicitWidth: 16
-                        implicitHeight: 16
-                        radius: 8
-                        color: brightSlider.pressed ? "#f0f0f0" : Theme.fg
+                    handle: Item {
+                        implicitWidth: 0
+                        implicitHeight: 0
                     }
 
                     onMoved: {
@@ -147,36 +146,53 @@ WaybarPopup {
                 Slider {
                     id: nightSlider
                     width: parent.width
+                    height: 20
+                    padding: 0
                     from: 3000
                     to: 6500
                     value: Data.currentNightTemp
                     stepSize: 100
 
-                    background: Rectangle {
+                    background: Item {
                         x: nightSlider.leftPadding
                         y: nightSlider.topPadding + nightSlider.availableHeight / 2 - height / 2
                         implicitWidth: 200
                         implicitHeight: 6
                         width: nightSlider.availableWidth
                         height: implicitHeight
-                        radius: 3
-                        
-                        gradient: Gradient {
-                            orientation: Gradient.Horizontal
-                            GradientStop { position: 0.0; color: Theme.peach }
-                            GradientStop { position: 1.0; color: Theme.accent }
+
+                        Rectangle {
+                            anchors.fill: parent
+                            radius: height / 2
+                            opacity: 0.25
+                            gradient: Gradient {
+                                orientation: Gradient.Horizontal
+                                GradientStop { position: 0.0; color: Theme.peach }
+                                GradientStop { position: 1.0; color: Theme.accent }
+                            }
+                        }
+
+                        Item {
+                            width: Math.max(height, nightSlider.visualPosition * parent.width)
+                            height: parent.height
+                            clip: true
+
+                            Rectangle {
+                                width: nightSlider.availableWidth
+                                height: parent.height
+                                radius: height / 2
+                                gradient: Gradient {
+                                    orientation: Gradient.Horizontal
+                                    GradientStop { position: 0.0; color: Theme.peach }
+                                    GradientStop { position: 1.0; color: Theme.accent }
+                                }
+                            }
                         }
                     }
 
-                    handle: Rectangle {
-                        x: nightSlider.leftPadding + nightSlider.visualPosition * (nightSlider.availableWidth - width)
-                        y: nightSlider.topPadding + nightSlider.availableHeight / 2 - height / 2
-                        implicitWidth: 16
-                        implicitHeight: 16
-                        radius: 8
-                        color: nightSlider.pressed ? "#f0f0f0" : Theme.fg
-                        border.color: "#1e1e2e"
-                        border.width: 2
+                    handle: Item {
+                        implicitWidth: 0
+                        implicitHeight: 0
                     }
 
                     onPressedChanged: {

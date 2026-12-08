@@ -8,13 +8,13 @@ Slider {
     property real maximumVolume: 1.5
     signal volumeRequested(real volume)
 
-    implicitHeight: 28
+    implicitHeight: 24
+    padding: 0
     from: 0
     to: maximumVolume
     stepSize: 0.01
     snapMode: Slider.SnapAlways
 
-    readonly property real knobSize: 14
     readonly property int captureBand: 2
     readonly property int releaseBand: 4
     property bool detentEngaged: false
@@ -85,51 +85,48 @@ Slider {
     background: Item {
         id: track
 
-        x: slider.leftPadding + slider.knobSize / 2
+        x: slider.leftPadding
         y: slider.topPadding + slider.availableHeight / 2 - height / 2
-        width: Math.max(0, slider.availableWidth - slider.knobSize)
-        height: 4
+        width: slider.availableWidth
+        height: 6
 
         readonly property real hundredPosition: width / slider.to
 
         Rectangle {
             anchors.fill: parent
-            radius: 2
+            radius: height / 2
             color: Theme.border
         }
 
         Rectangle {
-            width: Math.min(slider.value, 1) / slider.to * track.width
+            width: slider.value > 0
+                ? Math.max(track.height, Math.min(slider.value, 1) / slider.to * track.width)
+                : 0
             height: track.height
-            radius: 2
-            color: slider.enabled ? Theme.accent : "#4089b4fa"
+            radius: height / 2
+            color: slider.enabled ? Theme.fg : Theme.fgDisabled
+            opacity: slider.pressed ? 1.0 : 0.92
         }
 
         Rectangle {
             x: track.hundredPosition
             width: Math.max(0, slider.value - 1) / slider.to * track.width
             height: track.height
-            radius: 2
+            radius: height / 2
             color: Theme.critical
         }
 
         Rectangle {
             x: track.hundredPosition - width / 2
-            y: -3
+            y: -2
             width: 1
             height: 10
-            color: "#70ffffff"
+            color: "#55ffffff"
         }
     }
 
-    handle: Rectangle {
-        x: slider.leftPadding + slider.visualPosition * (slider.availableWidth - width)
-        y: slider.topPadding + slider.availableHeight / 2 - height / 2
-        width: slider.knobSize
-        height: slider.knobSize
-        radius: width / 2
-        color: !slider.enabled ? "#8a8a8a" : slider.value > 1 ? Theme.critical : Theme.fg
-        border.width: 1
-        border.color: "#30000000"
+    handle: Item {
+        implicitWidth: 0
+        implicitHeight: 0
     }
 }
