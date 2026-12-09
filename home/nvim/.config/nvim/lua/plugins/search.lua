@@ -4,6 +4,14 @@ return {
     priority = 900,
     lazy = false,
     opts = {
+      image = {
+        enabled = true,
+        doc = {
+          enabled = true,
+          inline = true,
+          float = true,
+        },
+      },
       picker = {
         enabled = true,
         layout = {

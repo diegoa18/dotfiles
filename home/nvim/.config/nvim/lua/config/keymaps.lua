@@ -1,22 +1,28 @@
 local map = vim.keymap.set
 
 local function cmd_all(lhs, fn, desc)
-  map({ "n", "v" }, lhs, fn, { desc = desc })
+  local action = type(fn) == "function" and fn or function() vim.cmd(fn) end
+  map({ "n", "v" }, lhs, action, { desc = desc })
   map("i", lhs, function()
     vim.cmd("stopinsert")
-    if type(fn) == "function" then
-      fn()
-    else
-      vim.cmd(fn)
-    end
+    action()
   end, { desc = desc })
+end
+
+local function close_file_or_quit()
+  local bufs = vim.fn.getbufinfo({ buflisted = 1 })
+  if #bufs > 1 then
+    vim.cmd("bdelete!")
+  else
+    vim.cmd("qa!")
+  end
 end
 
 -- Guardar y salir
 map({ "n", "v" }, "<C-s>", "<cmd>w<cr>", { desc = "Guardar archivo" })
 map("i", "<C-s>", "<C-o><cmd>w<cr>", { desc = "Guardar archivo" })
-cmd_all("<C-q>", "confirm qa", "Salir de Neovim (pregunta si hay cambios)")
-cmd_all("<C-w>", "confirm bd", "Cerrar archivo actual")
+cmd_all("<C-q>", close_file_or_quit, "Cerrar archivo actual sin guardar (o salir si es el último)")
+cmd_all("<C-w>", close_file_or_quit, "Cerrar archivo actual sin guardar")
 
 -- Búsqueda y navegación estilo Zed
 cmd_all("<C-p>", function() require("snacks").picker.files() end, "Buscar archivos en proyecto")
