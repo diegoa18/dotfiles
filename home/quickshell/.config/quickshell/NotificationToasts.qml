@@ -59,7 +59,7 @@ Scope {
 
     function resolveImage(n) {
         const candidate = (n.image && n.image !== "") ? n.image : (n.appIcon || "");
-        if (candidate.startsWith("file://")) return candidate;
+        if (candidate.startsWith("image://") || candidate.startsWith("file://") || candidate.startsWith("http://") || candidate.startsWith("https://")) return candidate;
         if (candidate.startsWith("/")) return "file://" + candidate;
         return "";
     }
