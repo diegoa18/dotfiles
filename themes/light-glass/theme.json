@@ -2,7 +2,7 @@
   "name": "light-glass",
   "mode": "light",
   "core": {
-    "accent": "#1e66f5",
+    "accent": "#18181b",
     "secondary": "#8839ef",
     "cyan": "#179299",
     "success": "#40a02b",

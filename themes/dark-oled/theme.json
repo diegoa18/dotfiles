@@ -2,7 +2,7 @@
   "name": "dark-oled",
   "mode": "dark",
   "core": {
-    "accent": "#89b4fa",
+    "accent": "#e4e4e7",
     "secondary": "#cba6f7",
     "cyan": "#94e2d5",
     "success": "#a6e3a1",

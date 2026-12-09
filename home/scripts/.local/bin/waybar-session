@@ -53,6 +53,12 @@ main() {
         fi
     done
 
+    local modules_state="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/waybar/modules-right.json"
+    if [ ! -f "$modules_state" ]; then
+        mkdir -p "$(dirname "$modules_state")"
+        printf '%s\n' '{"modules-right":["custom/kubernetes","custom/bluetooth","pulseaudio","network","battery","custom/controlcenter","custom/power"]}' > "$modules_state"
+    fi
+
     systemctl --user import-environment "${session_variables[@]}"
     systemctl --user daemon-reload
     systemctl --user reset-failed waybar.service

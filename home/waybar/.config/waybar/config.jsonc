@@ -11,16 +11,7 @@
   "modules-center": [
     "clock"
   ],
-  "modules-right": [
-    "custom/kubernetes",
-    "tray",
-    "custom/brightness",
-    "pulseaudio",
-    "network",
-    "battery",
-    "custom/controlcenter",
-    "custom/power"
-  ],
+  "include": ["~/.local/state/dotfiles/waybar/modules-right.json"],
   "custom/user": {
     "exec": "id -un",
     "interval": "once",

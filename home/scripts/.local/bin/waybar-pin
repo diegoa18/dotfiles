@@ -1,15 +1,19 @@
 #!/bin/bash
 set -euo pipefail
 
-CONFIG_FILE="$HOME/.config/waybar/config.jsonc"
+STATE_FILE="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/waybar/modules-right.json"
+DEFAULT_MODULES='{"modules-right":["custom/kubernetes","custom/bluetooth","pulseaudio","network","battery","custom/controlcenter","custom/power"]}'
 
 if [ "$#" -lt 2 ]; then exit 1; fi
 
 ACTION="$1"
 MODULE="$2"
-TMP_FILE="${CONFIG_FILE}.tmp"
 
-HAS_MODULE=$(jq -e ".[\"modules-right\"] | index(\"$MODULE\")" "$CONFIG_FILE" >/dev/null && echo "true" || echo "false")
+mkdir -p "$(dirname "$STATE_FILE")"
+[ -f "$STATE_FILE" ] || printf '%s\n' "$DEFAULT_MODULES" > "$STATE_FILE"
+
+TMP_FILE="${STATE_FILE}.tmp"
+HAS_MODULE=$(jq -e ".[\"modules-right\"] | index(\"$MODULE\")" "$STATE_FILE" >/dev/null && echo "true" || echo "false")
 
 JQ_FILTER_PIN='
   .["modules-right"] as $arr |
@@ -26,21 +30,21 @@ JQ_FILTER_UNPIN='.["modules-right"] -= ["'"$MODULE"'"]'
 case "$ACTION" in
     pin)
         [ "$HAS_MODULE" = "true" ] && exit 0
-        jq "$JQ_FILTER_PIN" "$CONFIG_FILE" > "$TMP_FILE"
+        jq "$JQ_FILTER_PIN" "$STATE_FILE" > "$TMP_FILE"
         ;;
     unpin)
         [ "$HAS_MODULE" = "false" ] && exit 0
-        jq "$JQ_FILTER_UNPIN" "$CONFIG_FILE" > "$TMP_FILE"
+        jq "$JQ_FILTER_UNPIN" "$STATE_FILE" > "$TMP_FILE"
         ;;
     toggle)
         if [ "$HAS_MODULE" = "true" ]; then
-            jq "$JQ_FILTER_UNPIN" "$CONFIG_FILE" > "$TMP_FILE"
+            jq "$JQ_FILTER_UNPIN" "$STATE_FILE" > "$TMP_FILE"
         else
-            jq "$JQ_FILTER_PIN" "$CONFIG_FILE" > "$TMP_FILE"
+            jq "$JQ_FILTER_PIN" "$STATE_FILE" > "$TMP_FILE"
         fi
         ;;
     *) exit 1 ;;
 esac
 
-cat "$TMP_FILE" > "$CONFIG_FILE" && rm "$TMP_FILE"
-killall -USR2 waybar
+mv "$TMP_FILE" "$STATE_FILE"
+systemctl --user reload waybar.service 2>/dev/null || pkill -USR2 -x waybar || true
