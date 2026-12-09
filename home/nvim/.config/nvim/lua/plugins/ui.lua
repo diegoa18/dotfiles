@@ -1,3 +1,39 @@
+local function get_minimal_lualine_theme()
+  local p = require("catppuccin.palettes").get_palette()
+  return {
+    normal = {
+      a = { fg = p.text, bg = "NONE", gui = "bold" },
+      b = { fg = p.overlay2, bg = "NONE" },
+      c = { fg = p.subtext1, bg = "NONE" },
+    },
+    insert = {
+      a = { fg = p.green, bg = "NONE", gui = "bold" },
+      b = { fg = p.overlay2, bg = "NONE" },
+      c = { fg = p.subtext1, bg = "NONE" },
+    },
+    visual = {
+      a = { fg = p.mauve, bg = "NONE", gui = "bold" },
+      b = { fg = p.overlay2, bg = "NONE" },
+      c = { fg = p.subtext1, bg = "NONE" },
+    },
+    replace = {
+      a = { fg = p.red, bg = "NONE", gui = "bold" },
+      b = { fg = p.overlay2, bg = "NONE" },
+      c = { fg = p.subtext1, bg = "NONE" },
+    },
+    command = {
+      a = { fg = p.yellow, bg = "NONE", gui = "bold" },
+      b = { fg = p.overlay2, bg = "NONE" },
+      c = { fg = p.subtext1, bg = "NONE" },
+    },
+    inactive = {
+      a = { fg = p.surface2, bg = "NONE" },
+      b = { fg = p.surface2, bg = "NONE" },
+      c = { fg = p.surface2, bg = "NONE" },
+    },
+  }
+end
+
 return {
   {
     "nvim-tree/nvim-web-devicons",
@@ -36,33 +72,41 @@ return {
       vim.cmd.colorscheme("catppuccin")
 
       local function set_minimal_ui_hl()
+        local p = require("catppuccin.palettes").get_palette()
+
         -- Transparent Neo-tree popups
         vim.api.nvim_set_hl(0, "NeoTreeFloatNormal", { bg = "none" })
-        vim.api.nvim_set_hl(0, "NeoTreeFloatBorder", { fg = "#45475a", bg = "none" })
-        vim.api.nvim_set_hl(0, "NeoTreeFloatTitle", { fg = "#cdd6f4", bg = "none", bold = true })
+        vim.api.nvim_set_hl(0, "NeoTreeFloatBorder", { fg = p.surface1, bg = "none" })
+        vim.api.nvim_set_hl(0, "NeoTreeFloatTitle", { fg = p.text, bg = "none", bold = true })
 
-        -- Neutral/silver tree tones
-        vim.api.nvim_set_hl(0, "NeoTreeRootName", { fg = "#cdd6f4", bold = true })
-        vim.api.nvim_set_hl(0, "NeoTreeDirectoryIcon", { fg = "#9399b2" })
-        vim.api.nvim_set_hl(0, "NeoTreeDirectoryName", { fg = "#bac2de" })
-        vim.api.nvim_set_hl(0, "NeoTreeFileName", { fg = "#cdd6f4" })
-        vim.api.nvim_set_hl(0, "NeoTreeDimText", { fg = "#585b70" })
+        -- Neutral tree tones adapted to dark/light palette
+        vim.api.nvim_set_hl(0, "NeoTreeRootName", { fg = p.text, bold = true })
+        vim.api.nvim_set_hl(0, "NeoTreeDirectoryIcon", { fg = p.overlay2 })
+        vim.api.nvim_set_hl(0, "NeoTreeDirectoryName", { fg = p.subtext1 })
+        vim.api.nvim_set_hl(0, "NeoTreeFileName", { fg = p.text })
+        vim.api.nvim_set_hl(0, "NeoTreeDimText", { fg = p.surface2 })
+        vim.api.nvim_set_hl(0, "NeoTreeCursorLine", { bg = p.surface0 })
 
         -- Git status and diagnostic colors in tree text
-        vim.api.nvim_set_hl(0, "NeoTreeGitModified", { fg = "#e5c890" })
-        vim.api.nvim_set_hl(0, "NeoTreeGitUntracked", { fg = "#a6d189" })
-        vim.api.nvim_set_hl(0, "NeoTreeGitAdded", { fg = "#a6d189" })
-        vim.api.nvim_set_hl(0, "NeoTreeGitStaged", { fg = "#81c8be" })
-        vim.api.nvim_set_hl(0, "NeoTreeGitDeleted", { fg = "#e78284" })
-        vim.api.nvim_set_hl(0, "NeoTreeGitConflict", { fg = "#e78284", bold = true })
-        vim.api.nvim_set_hl(0, "NeoTreeGitIgnored", { fg = "#6c7086" })
-        vim.api.nvim_set_hl(0, "NeoTreeDiagnosticError", { fg = "#e78284" })
-        vim.api.nvim_set_hl(0, "NeoTreeDiagnosticWarn", { fg = "#e5c890" })
-        vim.api.nvim_set_hl(0, "NeoTreeCursorLine", { bg = "#23232b" })
+        vim.api.nvim_set_hl(0, "NeoTreeGitModified", { fg = p.yellow })
+        vim.api.nvim_set_hl(0, "NeoTreeGitUntracked", { fg = p.green })
+        vim.api.nvim_set_hl(0, "NeoTreeGitAdded", { fg = p.green })
+        vim.api.nvim_set_hl(0, "NeoTreeGitStaged", { fg = p.teal })
+        vim.api.nvim_set_hl(0, "NeoTreeGitDeleted", { fg = p.red })
+        vim.api.nvim_set_hl(0, "NeoTreeGitConflict", { fg = p.red, bold = true })
+        vim.api.nvim_set_hl(0, "NeoTreeGitIgnored", { fg = p.overlay0 })
+        vim.api.nvim_set_hl(0, "NeoTreeDiagnosticError", { fg = p.red })
+        vim.api.nvim_set_hl(0, "NeoTreeDiagnosticWarn", { fg = p.yellow })
 
         -- Fully transparent statusline
         vim.api.nvim_set_hl(0, "StatusLine", { bg = "none" })
         vim.api.nvim_set_hl(0, "StatusLineNC", { bg = "none" })
+
+        -- Refresh lualine theme when switching dark/light
+        local ok, lualine = pcall(require, "lualine")
+        if ok then
+          lualine.setup({ options = { theme = get_minimal_lualine_theme() } })
+        end
       end
 
       set_minimal_ui_hl()
@@ -137,42 +181,9 @@ return {
     "nvim-lualine/lualine.nvim",
     dependencies = { "nvim-tree/nvim-web-devicons" },
     opts = function()
-      local minimal_theme = {
-        normal = {
-          a = { fg = "#cdd6f4", bg = "NONE", gui = "bold" },
-          b = { fg = "#9399b2", bg = "NONE" },
-          c = { fg = "#bac2de", bg = "NONE" },
-        },
-        insert = {
-          a = { fg = "#a6e3a1", bg = "NONE", gui = "bold" },
-          b = { fg = "#9399b2", bg = "NONE" },
-          c = { fg = "#bac2de", bg = "NONE" },
-        },
-        visual = {
-          a = { fg = "#cba6f7", bg = "NONE", gui = "bold" },
-          b = { fg = "#9399b2", bg = "NONE" },
-          c = { fg = "#bac2de", bg = "NONE" },
-        },
-        replace = {
-          a = { fg = "#f38ba8", bg = "NONE", gui = "bold" },
-          b = { fg = "#9399b2", bg = "NONE" },
-          c = { fg = "#bac2de", bg = "NONE" },
-        },
-        command = {
-          a = { fg = "#f9e2af", bg = "NONE", gui = "bold" },
-          b = { fg = "#9399b2", bg = "NONE" },
-          c = { fg = "#bac2de", bg = "NONE" },
-        },
-        inactive = {
-          a = { fg = "#585b70", bg = "NONE" },
-          b = { fg = "#585b70", bg = "NONE" },
-          c = { fg = "#585b70", bg = "NONE" },
-        },
-      }
-
       return {
         options = {
-          theme = minimal_theme,
+          theme = get_minimal_lualine_theme(),
           globalstatus = true,
           component_separators = { left = "·", right = "·" },
           section_separators = { left = "", right = "" },
@@ -187,21 +198,21 @@ return {
             },
           },
           lualine_b = {
-            { "branch", icon = "", color = { fg = "#9399b2", bg = "NONE" } },
+            { "branch", icon = "" },
             { "diff" },
             { "diagnostics" },
           },
           lualine_c = {
-            { "filename", path = 1, color = { fg = "#cdd6f4", bg = "NONE" } },
+            { "filename", path = 1 },
           },
           lualine_x = {
-            { "filetype", colored = false, color = { fg = "#9399b2", bg = "NONE" } },
+            { "filetype", colored = false },
           },
           lualine_y = {
-            { "progress", color = { fg = "#7f849c", bg = "NONE" } },
+            { "progress" },
           },
           lualine_z = {
-            { "location", color = { fg = "#a6adc8", bg = "NONE" } },
+            { "location" },
           },
         },
       }

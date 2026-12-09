@@ -97,8 +97,8 @@ return {
     config = function(_, opts)
       require("snacks").setup(opts)
       local function set_picker_hl()
+        local pal = require("catppuccin.palettes").get_palette()
         local bg = "none"
-        local border = "#45475a"
         for _, group in ipairs({
           "SnacksPicker", "SnacksPickerNormal", "SnacksPickerInput",
           "SnacksPickerList", "SnacksPickerPreview",
@@ -112,13 +112,13 @@ return {
           "SnacksNotifierBorderInfo", "SnacksNotifierBorderWarn",
           "SnacksNotifierBorderError", "SnacksNotifierBorderDebug",
         }) do
-          vim.api.nvim_set_hl(0, group, { fg = border, bg = bg })
+          vim.api.nvim_set_hl(0, group, { fg = pal.surface1, bg = bg })
         end
-        vim.api.nvim_set_hl(0, "SnacksDashboardHeader", { fg = "#9399b2" })
-        vim.api.nvim_set_hl(0, "SnacksDashboardKey", { fg = "#cdd6f4", bold = true })
-        vim.api.nvim_set_hl(0, "SnacksDashboardDesc", { fg = "#bac2de" })
-        vim.api.nvim_set_hl(0, "SnacksDashboardIcon", { fg = "#7f849c" })
-        vim.api.nvim_set_hl(0, "SnacksDashboardFooter", { fg = "#585b70" })
+        vim.api.nvim_set_hl(0, "SnacksDashboardHeader", { fg = pal.overlay2 })
+        vim.api.nvim_set_hl(0, "SnacksDashboardKey", { fg = pal.text, bold = true })
+        vim.api.nvim_set_hl(0, "SnacksDashboardDesc", { fg = pal.subtext1 })
+        vim.api.nvim_set_hl(0, "SnacksDashboardIcon", { fg = pal.overlay1 })
+        vim.api.nvim_set_hl(0, "SnacksDashboardFooter", { fg = pal.surface2 })
       end
       set_picker_hl()
       vim.api.nvim_create_autocmd("ColorScheme", { callback = set_picker_hl })

@@ -48,3 +48,10 @@ xwayland
 zsh
 zsh-autosuggestions
 zsh-syntax-highlighting
+
+# Neovim IDE & preview dependencies
+neovim
+ripgrep
+tree-sitter-cli
+lazygit
+poppler-utils
