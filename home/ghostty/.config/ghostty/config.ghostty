@@ -1,17 +1,28 @@
 config-file = ?~/.local/state/dotfiles/theme/ghostty.conf
 
+# Glass & crisp text rendering
 background-blur = true
+alpha-blending = linear-corrected
 
+# Window & typography breathing room
 window-decoration = false
-window-padding-x = 8
-window-padding-y = 6
+window-padding-x = 10
+window-padding-y = 8
+window-padding-balance = true
+adjust-cell-height = 6%
 confirm-close-surface = false
 
+# Snappy interaction
+selection-clear-on-typing = true
+mouse-hide-while-typing = true
+mouse-scroll-multiplier = 1.5
+
+# Split navigation
 keybind = ctrl+shift+up=goto_split:up
 keybind = ctrl+shift+down=goto_split:down
 keybind = ctrl+shift+left=goto_split:left
 keybind = ctrl+shift+right=goto_split:right
 
-# Dejar pasar atajos a Neovim
+# Pass shortcuts through to Neovim
 keybind = ctrl+shift+e=unbind
 keybind = ctrl+shift+f=unbind

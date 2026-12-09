@@ -43,7 +43,7 @@
     "bg_overlay_alpha": 0.72,
     "fg": "#cdd6f4",
     "fg_muted": "#7f849c",
-    "selection_bg": "#313244",
+    "selection_bg": "#1e1f29",
     "cursor": "#f5e0dc",
     "cursor_text": "#000000",
     "palette": [
