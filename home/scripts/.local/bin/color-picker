@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+color=$(hyprpicker -a -n 2>/dev/null || true)
+[ -z "$color" ] && exit 0
+
+printf '%s' "$color" | wl-copy
+
+icon=""
+if command -v magick >/dev/null 2>&1; then
+    icon="/tmp/hyprpicker-${color#\#}.png"
+    magick -size 64x64 "xc:${color}" "$icon"
+elif command -v convert >/dev/null 2>&1; then
+    icon="/tmp/hyprpicker-${color#\#}.png"
+    convert -size 64x64 "xc:${color}" "$icon"
+fi
+
+if [ -n "$icon" ] && [ -f "$icon" ]; then
+    notify-send -a "Color Picker" -i "$icon" "Color copied" "$color"
+else
+    notify-send -a "Color Picker" "Color copied" "$color"
+fi

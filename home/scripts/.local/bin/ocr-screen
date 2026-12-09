@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+region=$(slurp 2>/dev/null || true)
+[ -z "$region" ] && exit 0
+
+text=$(grim -g "$region" - | tesseract stdin stdout -l eng+spa --psm 6 2>/dev/null | sed 's/[[:space:]]*$//')
+
+if [ -z "$text" ]; then
+    notify-send -a "OCR" "OCR" "No text detected in selected area."
+    exit 0
+fi
+
+printf '%s' "$text" | wl-copy
+preview=$(printf '%s' "$text" | tr '\n' ' ' | cut -c1-120)
+notify-send -a "OCR" "Text copied to clipboard" "$preview"

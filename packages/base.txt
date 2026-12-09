@@ -55,3 +55,9 @@ ripgrep
 tree-sitter-cli
 lazygit
 poppler-utils
+
+# Screen OCR & color picker
+tesseract-ocr
+tesseract-ocr-eng
+tesseract-ocr-spa
+hyprpicker

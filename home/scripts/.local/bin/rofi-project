@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SEARCH_DIRS=("$HOME/Documents" "$HOME/Projects" "$HOME/Code" "$HOME/dev")
+existing_dirs=()
+for d in "${SEARCH_DIRS[@]}"; do
+    [ -d "$d" ] && existing_dirs+=("$d")
+done
+
+[ ${#existing_dirs[@]} -eq 0 ] && exit 0
+
+projects=$(find "${existing_dirs[@]}" -maxdepth 3 -name ".git" -type d 2>/dev/null \
+    | sed 's|/\.git$||' \
+    | sort -u)
+
+if [ -z "$projects" ]; then
+    notify-send -a "Projects" "Project Launcher" "No Git repositories found."
+    exit 0
+fi
+
+display=$(printf '%s\n' "$projects" | sed "s|^$HOME/||")
+choice=$(printf '%s\n' "$display" | rofi -dmenu -i -p "Project")
+[ -z "$choice" ] && exit 0
+
+target="$HOME/$choice"
+
+hyprctl dispatch workspace empty >/dev/null 2>&1 || true
+nohup ghostty --working-directory="$target" -e nvim . >/dev/null 2>&1 &

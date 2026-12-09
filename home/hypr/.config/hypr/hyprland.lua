@@ -327,8 +327,18 @@ hl.bind(
 )
 
 hl.bind(
-	"SUPER + P",
-	hl.dsp.exec_cmd("~/.local/bin/toggle-power-profile")
+    "SUPER + P",
+    hl.dsp.exec_cmd("~/.local/bin/rofi-project")
+)
+
+hl.bind(
+    "SUPER + SHIFT + O",
+    hl.dsp.exec_cmd("~/.local/bin/ocr-screen")
+)
+
+hl.bind(
+    "SUPER + SHIFT + C",
+    hl.dsp.exec_cmd("~/.local/bin/color-picker")
 )
 
 hl.bind("SUPER + G", function()
