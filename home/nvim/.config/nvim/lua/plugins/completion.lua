@@ -2,6 +2,7 @@ return {
   {
     "saghen/blink.cmp",
     version = "1.*",
+    dependencies = { "rafamadriz/friendly-snippets" },
     event = "InsertEnter",
     opts = {
       keymap = {
@@ -26,7 +27,7 @@ return {
         },
       },
       sources = {
-        default = { "lsp", "path", "buffer" },
+        default = { "lsp", "path", "snippets", "buffer" },
       },
     },
   },
