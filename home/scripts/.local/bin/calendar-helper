@@ -1,0 +1,291 @@
+#!/usr/bin/env python3
+import json
+import os
+import signal
+import subprocess
+import sys
+import time
+import urllib.request
+import uuid
+from pathlib import Path
+
+CACHE_DIR = Path.home() / ".cache/dotfiles"
+STATE_DIR = Path.home() / ".local/state/dotfiles"
+CONFIG_WEATHER = Path.home() / ".config/dotfiles/weather.json"
+
+LOCATION_FILE = CACHE_DIR / "location.json"
+WEATHER_FILE = CACHE_DIR / "weather.json"
+TASKS_FILE = STATE_DIR / "calendar-tasks.json"
+TIMER_FILE = STATE_DIR / "calendar-timer.json"
+
+WEATHER_TTL = 1800  # 30 minutes
+
+
+def read_json(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return default
+
+
+def write_json(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def weather_meta(code: int, is_day: int) -> tuple[str, str]:
+    if code == 0:
+        return ("󰖙" if is_day else "󰖔", "Clear")
+    if code in (1, 2):
+        return ("󰖕" if is_day else "󰼱", "Partly cloudy")
+    if code == 3:
+        return ("󰖐", "Cloudy")
+    if code in (45, 48):
+        return ("󰖑", "Fog")
+    if code in (51, 53, 55, 56, 57):
+        return ("󰖗", "Drizzle")
+    if code in (61, 63, 65, 66, 67, 80, 81, 82):
+        return ("󰖖", "Rain")
+    if code in (71, 73, 75, 77, 85, 86):
+        return ("󰖘", "Snow")
+    if code in (95, 96, 99):
+        return ("󰖓", "Thunderstorm")
+    return ("󰖐", "Weather")
+
+
+def get_location() -> dict:
+    if CONFIG_WEATHER.exists():
+        cfg = read_json(CONFIG_WEATHER, {})
+        if "lat" in cfg and "lon" in cfg:
+            return {
+                "lat": float(cfg["lat"]),
+                "lon": float(cfg["lon"]),
+                "city": str(cfg.get("city", "Local")),
+            }
+
+    cached = read_json(LOCATION_FILE, {})
+    if "lat" in cached and "lon" in cached:
+        return cached
+
+    req = urllib.request.Request(
+        "https://ipwho.is/",
+        headers={"User-Agent": "dotfiles-calendar/1.0"},
+    )
+    with urllib.request.urlopen(req, timeout=5) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+
+    if not data.get("success", False):
+        raise RuntimeError("Location lookup failed")
+
+    loc = {
+        "lat": float(data["latitude"]),
+        "lon": float(data["longitude"]),
+        "city": str(data.get("city") or "Local"),
+    }
+    write_json(LOCATION_FILE, loc)
+    return loc
+
+
+def fetch_weather() -> dict:
+    try:
+        loc = get_location()
+        url = (
+            "https://api.open-meteo.com/v1/forecast"
+            f"?latitude={loc['lat']}&longitude={loc['lon']}"
+            "&current=temperature_2m,apparent_temperature,weather_code,is_day"
+            "&daily=temperature_2m_max,temperature_2m_min"
+            "&timezone=auto&forecast_days=1"
+        )
+        req = urllib.request.Request(url, headers={"User-Agent": "dotfiles-calendar/1.0"})
+        with urllib.request.urlopen(req, timeout=6) as resp:
+            raw = json.loads(resp.read().decode("utf-8"))
+
+        cur = raw["current"]
+        daily = raw["daily"]
+        code = int(cur.get("weather_code", 3))
+        is_day = int(cur.get("is_day", 1))
+        icon, desc = weather_meta(code, is_day)
+
+        weather = {
+            "ok": True,
+            "city": loc["city"],
+            "temp": round(float(cur["temperature_2m"])),
+            "feels": round(float(cur["apparent_temperature"])),
+            "max": round(float(daily["temperature_2m_max"][0])),
+            "min": round(float(daily["temperature_2m_min"][0])),
+            "icon": icon,
+            "desc": desc,
+            "updated_at": int(time.time()),
+        }
+        write_json(WEATHER_FILE, weather)
+        return weather
+    except Exception:
+        cached = read_json(WEATHER_FILE, {})
+        if cached.get("ok"):
+            return cached
+        return {"ok": False}
+
+
+def get_cached_weather() -> tuple[dict, bool]:
+    cached = read_json(WEATHER_FILE, {})
+    if not cached.get("ok"):
+        return ({"ok": False}, True)
+    stale = (time.time() - float(cached.get("updated_at", 0))) > WEATHER_TTL
+    return (cached, stale)
+
+
+def get_tasks() -> dict:
+    data = read_json(TASKS_FILE, {})
+    return data if isinstance(data, dict) else {}
+
+
+def get_timer() -> dict:
+    timer = read_json(TIMER_FILE, {})
+    if not isinstance(timer, dict) or not timer.get("active"):
+        return {"active": False}
+    now_ms = int(time.time() * 1000)
+    if int(timer.get("end_ms", 0)) <= now_ms:
+        try:
+            TIMER_FILE.unlink(missing_ok=True)
+        except Exception:
+            pass
+        return {"active": False}
+    return timer
+
+
+def stop_timer() -> dict:
+    timer = read_json(TIMER_FILE, {})
+    pid = timer.get("pid")
+    try:
+        TIMER_FILE.unlink(missing_ok=True)
+    except Exception:
+        pass
+    if isinstance(pid, int) and pid > 0:
+        try:
+            os.killpg(pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+        except PermissionError:
+            pass
+        except Exception:
+            try:
+                os.kill(pid, signal.SIGTERM)
+            except Exception:
+                pass
+    return {"active": False}
+
+
+def start_timer(minutes: float, label: str) -> dict:
+    stop_timer()
+    seconds = max(1, int(round(minutes * 60)))
+    token = uuid.uuid4().hex
+    end_ms = int((time.time() + seconds) * 1000)
+    clean_label = label.strip() or f"{minutes:g}m Timer"
+
+    timer_file_q = str(TIMER_FILE).replace("'", "'\"'\"'")
+    label_q = clean_label.replace("'", "'\"'\"'")
+    token_q = token.replace("'", "'\"'\"'")
+
+    script = (
+        f"sleep {seconds} && "
+        f"python3 -c \"import json, pathlib; "
+        f"p = pathlib.Path('{timer_file_q}'); "
+        f"d = json.loads(p.read_text()) if p.exists() else {{}}; "
+        f"raise SystemExit(0 if d.get('token') == '{token_q}' else 1)\" && "
+        f"rm -f '{timer_file_q}' && "
+        f"notify-send -a 'Timer' 'Timer finished' '{label_q}' && ~/.local/bin/play-ui-sound timer"
+    )
+
+    proc = subprocess.Popen(
+        ["sh", "-c", script],
+        start_new_session=True,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+
+    data = {
+        "active": True,
+        "token": token,
+        "pid": proc.pid,
+        "end_ms": end_ms,
+        "duration_sec": seconds,
+        "label": clean_label,
+    }
+    write_json(TIMER_FILE, data)
+    return data
+
+
+def main() -> None:
+    args = sys.argv[1:]
+    cmd = args[0] if args else "state"
+
+    if cmd == "state":
+        weather, stale = get_cached_weather()
+        print(json.dumps({
+            "weather": weather,
+            "weather_stale": stale,
+            "tasks": get_tasks(),
+            "timer": get_timer(),
+        }, ensure_ascii=False))
+        return
+
+    if cmd == "weather":
+        print(json.dumps(fetch_weather(), ensure_ascii=False))
+        return
+
+    if cmd == "task-add" and len(args) >= 3:
+        date_key = args[1]
+        text = " ".join(args[2:]).strip()
+        tasks = get_tasks()
+        if text:
+            items = list(tasks.get(date_key, []))
+            items.append({"id": uuid.uuid4().hex[:8], "text": text, "done": False})
+            tasks[date_key] = items
+            write_json(TASKS_FILE, tasks)
+        print(json.dumps(tasks, ensure_ascii=False))
+        return
+
+    if cmd == "task-toggle" and len(args) >= 3:
+        date_key, task_id = args[1], args[2]
+        tasks = get_tasks()
+        items = list(tasks.get(date_key, []))
+        for item in items:
+            if item.get("id") == task_id:
+                item["done"] = not bool(item.get("done", False))
+                break
+        if items:
+            tasks[date_key] = items
+        write_json(TASKS_FILE, tasks)
+        print(json.dumps(tasks, ensure_ascii=False))
+        return
+
+    if cmd == "task-delete" and len(args) >= 3:
+        date_key, task_id = args[1], args[2]
+        tasks = get_tasks()
+        items = [item for item in tasks.get(date_key, []) if item.get("id") != task_id]
+        if items:
+            tasks[date_key] = items
+        else:
+            tasks.pop(date_key, None)
+        write_json(TASKS_FILE, tasks)
+        print(json.dumps(tasks, ensure_ascii=False))
+        return
+
+    if cmd == "timer-start" and len(args) >= 2:
+        mins = float(args[1])
+        label = " ".join(args[2:]) if len(args) > 2 else f"{mins:g}m Timer"
+        print(json.dumps(start_timer(mins, label), ensure_ascii=False))
+        return
+
+    if cmd == "timer-stop":
+        print(json.dumps(stop_timer(), ensure_ascii=False))
+        return
+
+    raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

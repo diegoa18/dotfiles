@@ -13,6 +13,15 @@ Scope {
     property int nextSeq: 0
 
     readonly property var ephemeralKeywords: ["Wallpaper", "Screenshot", "Volume", "Brightness", "Power profile"]
+    property double lastSoundMs: 0
+    readonly property var silentApps: [
+        "discord", "vesktop", "webcord", "armcord",
+        "spotify", "mpv", "vlc", "playerctl",
+        "timer", "ocr", "color picker", "theme", "projects"
+    ]
+    readonly property var silentSummaryKeywords: [
+        "theme", "now playing", "color copied", "text copied", "timer finished"
+    ]
 
     ListModel {
         id: toastModel
@@ -55,6 +64,25 @@ Scope {
             if (summary.indexOf(root.ephemeralKeywords[i]) !== -1) return true;
         }
         return false;
+    }
+
+    function shouldPlaySound(appName, summary) {
+        if (root.isEphemeral(summary)) return false;
+
+        const app = (appName || "").toLowerCase();
+        for (let i = 0; i < root.silentApps.length; i++) {
+            if (app.indexOf(root.silentApps[i]) !== -1) return false;
+        }
+
+        const sum = (summary || "").toLowerCase();
+        for (let i = 0; i < root.silentSummaryKeywords.length; i++) {
+            if (sum.indexOf(root.silentSummaryKeywords[i]) !== -1) return false;
+        }
+
+        const now = Date.now();
+        if (now - root.lastSoundMs < 800) return false;
+        root.lastSoundMs = now;
+        return true;
     }
 
     function resolveImage(n) {
@@ -138,6 +166,10 @@ Scope {
                         return;
                     }
                 }
+            }
+
+            if (root.shouldPlaySound(appName, summary)) {
+                Quickshell.execDetached([Quickshell.env("HOME") + "/.local/bin/play-ui-sound", "notify"]);
             }
 
             const uid = "t_" + Date.now() + "_" + (root.nextSeq++);

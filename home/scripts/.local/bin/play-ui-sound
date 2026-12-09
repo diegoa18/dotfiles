@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+import math
+import shutil
+import struct
+import subprocess
+import sys
+import wave
+from pathlib import Path
+
+CACHE_DIR = Path.home() / ".cache/dotfiles/sounds"
+SAMPLE_RATE = 44100
+
+
+def write_wav(path: Path, samples: list[float]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with wave.open(str(path), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(SAMPLE_RATE)
+        frames = bytearray()
+        for s in samples:
+            clamped = max(-1.0, min(1.0, s))
+            frames.extend(struct.pack("<h", int(clamped * 32767)))
+        wf.writeframes(bytes(frames))
+
+
+def render_glass_tone(notes: list[tuple[float, float, float, float]]) -> list[float]:
+    total_sec = max(start + dur for start, dur, _, _ in notes)
+    total_samples = int(total_sec * SAMPLE_RATE)
+    buf = [0.0] * total_samples
+
+    for start, dur, freq, vol in notes:
+        i0 = int(start * SAMPLE_RATE)
+        n = int(dur * SAMPLE_RATE)
+        attack = max(1, int(0.008 * SAMPLE_RATE))
+        for i in range(n):
+            idx = i0 + i
+            if idx >= total_samples:
+                break
+            t = i / SAMPLE_RATE
+            env = (i / attack) if i < attack else math.exp(-7.5 * (t / dur))
+            val = (
+                0.78 * math.sin(2.0 * math.pi * freq * t)
+                + 0.22 * math.sin(2.0 * math.pi * (freq * 2.0) * t) * math.exp(-4.0 * (t / dur))
+            )
+            buf[idx] += val * env * vol
+    return buf
+
+
+def ensure_sound(kind: str) -> Path:
+    path = CACHE_DIR / f"{kind}.wav"
+    if path.exists():
+        return path
+
+    if kind == "timer":
+        samples = render_glass_tone([
+            (0.00, 0.24, 659.25, 0.22),
+            (0.14, 0.32, 987.77, 0.20),
+        ])
+    else:
+        samples = render_glass_tone([
+            (0.00, 0.18, 880.00, 0.16),
+        ])
+
+    write_wav(path, samples)
+    return path
+
+
+def play(path: Path) -> None:
+    for player in ("pw-play", "paplay", "aplay"):
+        exe = shutil.which(player)
+        if exe:
+            subprocess.Popen(
+                [exe, str(path)],
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True,
+            )
+            return
+
+
+def main() -> None:
+    kind = sys.argv[1] if len(sys.argv) > 1 else "notify"
+    if kind not in ("notify", "timer"):
+        kind = "notify"
+    play(ensure_sound(kind))
+
+
+if __name__ == "__main__":
+    main()
