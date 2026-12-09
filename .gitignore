@@ -26,7 +26,6 @@ repro-audit*.txt
 # Local Git identity
 .gitconfig.local
 
-# Quickshell dynamic data
-cc-data.js
-bt-data.js
-bright-data.js
+# Python bytecode
+__pycache__/
+*.pyc

@@ -2,7 +2,6 @@
 set -euo pipefail
 
 CONFIG="$HOME/.config/quickshell/control-center.qml"
-DATA_FILE="$HOME/.config/quickshell/cc-data.js"
 
 if quickshell kill -p "$CONFIG" >/dev/null 2>&1; then
     exit 0
@@ -22,21 +21,17 @@ fi
 BAT_INFO=$(cat /sys/class/power_supply/BAT*/capacity 2>/dev/null | head -n 1 || echo "100")
 BAT_TEXT="${BAT_INFO}%"
 
-# Llamada nativa a DBus protegida contra fallos
-BT_INFO=$(~/.local/bin/bluetooth-popup-service --info 2>/dev/null || echo "Off")
+BT_INFO=$("$HOME/.local/bin/bluetooth-popup-service" --info 2>/dev/null || echo "Off")
 
 MAX=$(brightnessctl m)
 CURRENT=$(brightnessctl g)
 PERCENT=$(( CURRENT * 100 / MAX ))
 BRIGHT_TEXT="${PERCENT}%"
 
-cat << JS_EOF > "$DATA_FILE"
-.pragma library
-var network = "$NET_INFO";
-var audio = "$AUDIO_TEXT";
-var battery = "$BAT_TEXT";
-var bluetooth = "$BT_INFO";
-var brightness = "$BRIGHT_TEXT";
-JS_EOF
+export DOTFILES_CC_NETWORK="$NET_INFO"
+export DOTFILES_CC_AUDIO="$AUDIO_TEXT"
+export DOTFILES_CC_BATTERY="$BAT_TEXT"
+export DOTFILES_CC_BLUETOOTH="$BT_INFO"
+export DOTFILES_CC_BRIGHTNESS="$BRIGHT_TEXT"
 
 exec "$(dirname "${BASH_SOURCE[0]}")/waybar-popup" "$CONFIG"

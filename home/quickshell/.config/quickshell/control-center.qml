@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Controls
 import Quickshell
 import Quickshell.Hyprland
-import "cc-data.js" as Data
 
 WaybarPopup {
     id: root
@@ -51,11 +50,11 @@ WaybarPopup {
 
             Repeater {
                 model: [
-                    { name: Data.audio, module: "pulseaudio", icon: "\uf028", action: "audio-popup" },
-                    { name: Data.battery, module: "battery", icon: "\uf240", action: "battery-popup" },
-                    { name: Data.bluetooth, module: "custom/bluetooth", icon: "\uf294", action: "bluetooth-popup" },
-                    { name: Data.brightness, module: "backlight", icon: "󰃠", action: "brightness-popup" },
-                    { name: Data.network, module: "network", icon: "\uf1eb", action: "network-popup" }
+                    { name: (Quickshell.env("DOTFILES_CC_AUDIO") || "0%"), module: "pulseaudio", icon: "\uf028", action: "audio-popup" },
+                    { name: (Quickshell.env("DOTFILES_CC_BATTERY") || "100%"), module: "battery", icon: "\uf240", action: "battery-popup" },
+                    { name: (Quickshell.env("DOTFILES_CC_BLUETOOTH") || "Off"), module: "custom/bluetooth", icon: "\uf294", action: "bluetooth-popup" },
+                    { name: (Quickshell.env("DOTFILES_CC_BRIGHTNESS") || "50%"), module: "backlight", icon: "󰃠", action: "brightness-popup" },
+                    { name: (Quickshell.env("DOTFILES_CC_NETWORK") || "Disconnected"), module: "network", icon: "\uf1eb", action: "network-popup" }
                 ]
 
                 delegate: Rectangle {

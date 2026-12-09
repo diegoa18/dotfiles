@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Controls
 import Quickshell
 import Quickshell.Hyprland
-import "bright-data.js" as Data
 
 WaybarPopup {
     id: root
@@ -13,6 +12,8 @@ WaybarPopup {
     exclusionMode: ExclusionMode.Ignore
     aboveWindows: true
     focusable: true
+    readonly property int initialBrightness: Number(Quickshell.env("DOTFILES_BRIGHTNESS")) || 50
+    readonly property int initialNightTemp: Number(Quickshell.env("DOTFILES_NIGHT_TEMP")) || 6500
 
     HyprlandFocusGrab {
         windows: [root]
@@ -59,7 +60,7 @@ WaybarPopup {
                         text: "󰃠"
                         font.family: Theme.fontIcon
                         font.pixelSize: 16
-                        color: Theme.accent
+                        color: Theme.fg
                         width: 24
                     }
                     Text {
@@ -83,7 +84,7 @@ WaybarPopup {
                     padding: 0
                     from: 1
                     to: 100
-                    value: Data.currentBrightness
+                    value: root.initialBrightness
                     stepSize: 1
 
                     background: Rectangle {
@@ -126,7 +127,7 @@ WaybarPopup {
                         text: nightSlider.value < 6000 ? "󰖔" : "󰖨"
                         font.family: Theme.fontIcon
                         font.pixelSize: 16
-                        color: nightSlider.value < 6000 ? Theme.peach : Theme.accent
+                        color: nightSlider.value < 6000 ? Theme.peach : Theme.fg
                         width: 24
                     }
                     Text {
@@ -150,7 +151,7 @@ WaybarPopup {
                     padding: 0
                     from: 3000
                     to: 6500
-                    value: Data.currentNightTemp
+                    value: root.initialNightTemp
                     stepSize: 100
 
                     background: Item {
@@ -168,7 +169,7 @@ WaybarPopup {
                             gradient: Gradient {
                                 orientation: Gradient.Horizontal
                                 GradientStop { position: 0.0; color: Theme.peach }
-                                GradientStop { position: 1.0; color: Theme.accent }
+                                GradientStop { position: 1.0; color: Theme.fg }
                             }
                         }
 
@@ -184,7 +185,7 @@ WaybarPopup {
                                 gradient: Gradient {
                                     orientation: Gradient.Horizontal
                                     GradientStop { position: 0.0; color: Theme.peach }
-                                    GradientStop { position: 1.0; color: Theme.accent }
+                                    GradientStop { position: 1.0; color: Theme.fg }
                                 }
                             }
                         }
