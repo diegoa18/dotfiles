@@ -16,11 +16,11 @@ return {
         local map = function(mode, lhs, rhs, desc)
           vim.keymap.set(mode, lhs, rhs, { buffer = bufnr, desc = desc })
         end
-        map("n", "]h", function() gs.nav_hunk("next") end, "Siguiente cambio Git")
-        map("n", "[h", function() gs.nav_hunk("prev") end, "Cambio Git anterior")
-        map("n", "<leader>gp", gs.preview_hunk, "Previsualizar cambio (hunk)")
-        map("n", "<leader>gr", gs.reset_hunk, "Deshacer cambio (hunk)")
-        map("n", "<leader>gb", gs.toggle_current_line_blame, "Toggle Git blame en línea")
+        map("n", "]h", function() gs.nav_hunk("next") end, "Next Git hunk")
+        map("n", "[h", function() gs.nav_hunk("prev") end, "Previous Git hunk")
+        map("n", "<leader>gp", gs.preview_hunk, "Preview Git hunk")
+        map("n", "<leader>gr", gs.reset_hunk, "Undo cambio (hunk)")
+        map("n", "<leader>gb", gs.toggle_current_line_blame, "Toggle inline Git blame")
       end,
     },
   },

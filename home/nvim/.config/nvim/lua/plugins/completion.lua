@@ -5,7 +5,7 @@ return {
     event = "InsertEnter",
     opts = {
       keymap = {
-        preset = "super-tab", -- Tab acepta sugerencia, Enter también funciona
+        preset = "super-tab", -- Tab accepts suggestion, Enter also works
         ["<CR>"] = { "accept", "fallback" },
         ["<C-Space>"] = { "show", "show_documentation", "hide_documentation" },
       },
