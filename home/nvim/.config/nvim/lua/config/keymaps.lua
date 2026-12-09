@@ -74,3 +74,8 @@ map("n", "<C-l>", "<C-w>l", { desc = "Panel derecho" })
 map("n", "<Esc>", "<cmd>nohlsearch<cr>", { desc = "Limpiar búsqueda" })
 map("v", "<", "<gv")
 map("v", ">", ">gv")
+
+-- Terminal flotante y LazyGit (estilo Zed / Neovim)
+cmd_all("<C-t>", function() require("snacks").terminal.toggle() end, "Abrir/ocultar terminal flotante")
+map("t", "<C-t>", function() require("snacks").terminal.toggle() end, { desc = "Ocultar terminal flotante" })
+map("n", "<leader>gg", function() require("snacks").lazygit() end, { desc = "Abrir LazyGit" })

@@ -4,6 +4,23 @@ return {
     priority = 900,
     lazy = false,
     opts = {
+      terminal = {
+        enabled = true,
+        win = {
+          style = "float",
+          border = "rounded",
+          width = 0.85,
+          height = 0.80,
+          wo = { winhighlight = "Normal:NormalFloat,FloatBorder:FloatBorder" },
+        },
+      },
+      lazygit = {
+        enabled = true,
+        win = {
+          border = "rounded",
+          wo = { winhighlight = "Normal:NormalFloat,FloatBorder:FloatBorder" },
+        },
+      },
       image = {
         enabled = true,
         doc = {
