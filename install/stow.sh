@@ -18,6 +18,7 @@ STOW_PACKAGES=(
     git
     hypr
     nautilus
+    nvim
     opencode
     quickshell
     rofi
