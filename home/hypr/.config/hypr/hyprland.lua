@@ -149,8 +149,8 @@ hl.curve(
 	{
 		type = "bezier",
 		points = {
-			{ 0.22, 1.0 },
-			{ 0.36, 1.0 },
+			{ 0.16, 1.0 },
+			{ 0.30, 1.0 },
 		},
 	}
 )
@@ -158,46 +158,47 @@ hl.curve(
 hl.animation({
 	leaf = "windows",
 	enabled = true,
-	speed = 4,
+	speed = 3,
 	bezier = "smooth",
-	style = "popin 90%",
+	style = "popin 92%",
 })
 
 hl.animation({
 	leaf = "windowsIn",
 	enabled = true,
-	speed = 4,
+	speed = 3,
 	bezier = "smooth",
-	style = "popin 90%",
+	style = "popin 92%",
 })
 
 hl.animation({
 	leaf = "windowsOut",
 	enabled = true,
-	speed = 3,
+	speed = 2.5,
 	bezier = "smooth",
+    style = "popin 94%",
 })
 
 hl.animation({
 	leaf = "windowsMove",
 	enabled = true,
-	speed = 3,
+	speed = 2.8,
 	bezier = "smooth",
 })
 
 hl.animation({
 	leaf = "fade",
 	enabled = true,
-	speed = 3,
+	speed = 2.5,
 	bezier = "smooth",
 })
 
 hl.animation({
 	leaf = "workspaces",
 	enabled = true,
-	speed = 2,
+	speed = 2.4,
 	bezier = "smooth",
-	style = "slidefade 10%",
+	style = "slidefade 12%",
 })
 
 -- ============================================================
@@ -272,8 +273,8 @@ hl.curve(
 	{
 		type = "bezier",
 		points = {
-			{ 0.25, 0.95 },
-			{ 0.35, 1.0 },
+			{ 0.16, 1.0 },
+			{ 0.30, 1.0 },
 		},
 	}
 )
@@ -281,9 +282,9 @@ hl.curve(
 hl.animation({
 	leaf = "layers",
 	enabled = true,
-	speed = 1,
+	speed = 2.2,
 	bezier = "rofiSmooth",
-	style = "popin 99%",
+	style = "popin 94%",
 })
 
 hl.layer_rule({
@@ -293,7 +294,7 @@ hl.layer_rule({
 	blur = true,
 	blur_popups = true,
 	ignore_alpha = 0.15,
-	animation = "popin 99% rofiSmooth",
+	animation = "popin 94% rofiSmooth",
 })
 
 hl.bind(
