@@ -93,7 +93,7 @@ WaybarPopup {
                     width: 36
                     height: 20
                     radius: 10
-                    color: root.state.powered ? Theme.accent : Theme.surface
+                    color: root.state.powered ? Theme.accent : Theme.glassControl
                     anchors.verticalCenter: parent.verticalCenter
 
                     Rectangle {

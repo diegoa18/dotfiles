@@ -4,8 +4,8 @@ configuration {
     modes: "drun,filebrowser";
     font: "sans-serif 11";
     show-icons: true;
-    display-drun: "Applications";
-    display-filebrowser: "Files";
+    display-drun: "󰀻";
+    display-filebrowser: "󰉋";
     drun-display-format: "{name}";
 }
 
@@ -21,25 +21,28 @@ window {
     background-color: @bg-glass;
     border: 1px;
     border-color: @border-col;
-    border-radius: 10px;
-    padding: 12px;
+    border-radius: 12px;
+    padding: 14px;
 }
 
 mainbox {
-    spacing: 8px;
+    spacing: 10px;
     children: [ inputbar, message, listview ];
 }
 
 inputbar {
     children: [ prompt, entry ];
     spacing: 10px;
-    padding: 6px 10px 10px 10px;
-    border: 0px 0px 1px 0px;
-    border-color: @separator-col;
+    padding: 10px 12px;
+    border: 1px;
+    border-color: @border-col;
+    border-radius: 8px;
+    background-color: transparent;
 }
 
 prompt {
     text-color: @accent;
+    font: "Symbols Nerd Font 13";
     vertical-align: 0.5;
 }
 
@@ -57,13 +60,13 @@ listview {
     fixed-height: false;
     scrollbar: false;
     border: 0px;
-    padding: 4px 0px 0px 0px;
+    padding: 2px 0px 0px 0px;
 }
 
 element {
-    padding: 8px 10px;
-    spacing: 10px;
-    border-radius: 7px;
+    padding: 9px 12px;
+    spacing: 12px;
+    border-radius: 8px;
     border: 1px;
     border-color: transparent;
     background-color: transparent;
@@ -105,7 +108,7 @@ element-text {
 
 element-icon {
     background-color: transparent;
-    size: 20px;
+    size: 22px;
     vertical-align: 0.5;
 }
 

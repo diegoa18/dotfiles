@@ -325,7 +325,7 @@ PanelWindow {
                                 width: parent.width
                                 height: parent.height - 22
                                 radius: 6
-                                color: Theme.surfaceDark
+                                color: Theme.glassControl
                                 clip: true
 
                                 Image {

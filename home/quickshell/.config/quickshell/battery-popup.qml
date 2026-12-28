@@ -127,7 +127,7 @@ WaybarPopup {
                     width: parent.width
                     height: 5
                     radius: 3
-                    color: Theme.surfaceDark
+                    color: Theme.glassControl
                     Rectangle {
                         width: parent.width * root.percentage / 100
                         height: parent.height

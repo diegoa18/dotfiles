@@ -19,15 +19,15 @@ hl.config({
 
 		blur = {
 			enabled = true,
-			size = 10,
-			passes = 3,
+			size = 12,
+			passes = 4,
 			new_optimizations = true,
 			popups = true,
-			noise = 0.015,
-			contrast = 0.95,
-			brightness = 0.90,
-			vibrancy = 0.18,
-			vibrancy_darkness = 0.20,
+			noise = 0.008,
+			contrast = 1.05,
+			brightness = 0.96,
+			vibrancy = 0.28,
+			vibrancy_darkness = 0.15,
 		},
 	},
 
@@ -259,7 +259,7 @@ for _, ns in ipairs(blurred_layers) do
 		},
 		blur = true,
 		blur_popups = true,
-		ignore_alpha = 0.2,
+		ignore_alpha = 0.15,
 	})
 end
 
@@ -292,7 +292,7 @@ hl.layer_rule({
 	},
 	blur = true,
 	blur_popups = true,
-	ignore_alpha = 0.2,
+	ignore_alpha = 0.15,
 	animation = "popin 99% rofiSmooth",
 })
 
