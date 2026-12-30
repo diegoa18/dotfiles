@@ -38,6 +38,7 @@ qml6-module-qtquick-effects
 seahorse
 slurp
 stow
+swaybg
 tuigreet
 upower
 waybar

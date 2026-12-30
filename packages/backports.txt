@@ -2,7 +2,6 @@
 
 hyprland
 hyprlock
-hyprpaper
 hyprsunset
 quickshell
 xdg-desktop-portal-hyprland

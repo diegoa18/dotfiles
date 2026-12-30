@@ -3,15 +3,17 @@ set -euo pipefail
 
 wallpaper="${1:-}"
 [ -n "$wallpaper" ] && [ -f "$wallpaper" ] || exit 1
+wallpaper="$(readlink -f "$wallpaper")"
 
 WALLPAPER_DIR="${XDG_PICTURES_DIR:-$HOME/Pictures}/wallpaper"
 CURRENT="$WALLPAPER_DIR/current"
 
 mkdir -p "$WALLPAPER_DIR"
-ln -sfn "$wallpaper" "$CURRENT"
+if [ "$wallpaper" != "$CURRENT" ]; then
+    ln -sfn "$wallpaper" "$CURRENT"
+fi
 
 old_pids=$(pgrep -x swaybg || true)
-pkill -x hyprpaper 2>/dev/null || true
 
 nohup swaybg -i "$wallpaper" -m fill >/dev/null 2>&1 &
 sleep 0.25

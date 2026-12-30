@@ -6,7 +6,7 @@ Reproducible Hyprland desktop for **Debian 13 (`trixie`, `amd64`)** with a monoc
 
 ## Stack
 
-- **Session:** `hyprland`, `hyprlock`, `hyprpaper`, `hyprsunset`, `greetd` + `tuigreet`
+- **Session:** `hyprland`, `hyprlock`, `swaybg`, `hyprsunset`, `greetd` + `tuigreet`
 - **UI:** `waybar`, `quickshell` (popups & notifications), `rofi` (Wayland), `nautilus` (GTK4)
 - **Terminal:** `ghostty`, `zsh`, `fzf`, `eza`, `bat`
 - **Theming:** centralized token generator (`theme-apply`)
