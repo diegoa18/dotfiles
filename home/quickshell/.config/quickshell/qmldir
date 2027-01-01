@@ -4,4 +4,5 @@ AudioMixerRow 1.0 AudioMixerRow.qml
 AudioOutputSelector 1.0 AudioOutputSelector.qml
 AudioVolumeSlider 1.0 AudioVolumeSlider.qml
 GlassRim 1.0 GlassRim.qml
+Keycap 1.0 Keycap.qml
 NotificationToasts 1.0 NotificationToasts.qml

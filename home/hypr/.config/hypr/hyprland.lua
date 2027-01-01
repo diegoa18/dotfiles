@@ -457,3 +457,6 @@ hl.bind("SUPER + CTRL + M", hl.dsp.exec_cmd("hyprctl dispatch movecurrentworkspa
 
 -- Theme selector
 hl.bind("SUPER + C", hl.dsp.exec_cmd("~/.local/bin/rofi-theme"))
+
+-- Keybinds cheat sheet
+hl.bind("SUPER + K", hl.dsp.exec_cmd("~/.local/bin/keybinds-popup"))
